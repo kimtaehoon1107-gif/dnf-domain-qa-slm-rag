@@ -118,7 +118,6 @@
       pointer-events: none;
     }
     .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 68px; align-items: center; }
-    .eyebrow { margin: 0 0 16px; color: var(--brand-deep-blue); font-size: 0.82rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
     .hero h1 { margin: 0; max-width: 720px; font-size: clamp(2.55rem, 5vw, 4.75rem); line-height: 1.08; letter-spacing: -0.055em; }
     .hero h1 em { position: relative; color: inherit; font-style: normal; white-space: nowrap; }
     .hero h1 em::after {
@@ -155,30 +154,11 @@
     .answer-result p { margin: 8px 0 0; font-size: 0.88rem; }
     .citation { margin-top: 13px; color: #76808a; font-size: 0.7rem; }
 
-    .metric-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fbfcfc; }
-    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); }
-    .metric { padding: 28px 28px 28px 0; }
-    .metric + .metric { padding-left: 28px; border-left: 1px solid var(--line); }
-    .metric strong { display: block; color: var(--brand-deep-blue); font-size: clamp(1.45rem, 3vw, 2.1rem); line-height: 1.1; letter-spacing: -0.04em; }
-    .metric span { display: block; margin-top: 7px; color: var(--muted); font-size: 0.8rem; }
-    .metric-badge-link { display: inline-block; }
-    .metric-badge { height: 28px; width: auto; vertical-align: middle; }
-
-    .section { padding: 100px 0; }
+    .section { padding: 78px 0; }
     .section-soft { background: var(--soft); }
-    .section-head { display: grid; grid-template-columns: 0.42fr 1fr; gap: 52px; align-items: start; margin-bottom: 42px; }
-    .section-index { color: var(--brand-sky); font-size: 0.76rem; font-weight: 850; letter-spacing: 0.13em; text-transform: uppercase; }
+    .section-head { margin-bottom: 32px; }
     .section-title { margin: 0; font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.17; letter-spacing: -0.045em; }
     .section-description { max-width: 760px; margin: 16px 0 0; color: var(--muted); }
-
-    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .problem-card { min-height: 238px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
-    .problem-card.featured { color: var(--white); background: var(--brand-deep-blue); border-color: var(--brand-deep-blue); }
-    .card-label { color: var(--brand-sky); font-size: 0.7rem; font-weight: 850; letter-spacing: 0.1em; }
-    .featured .card-label { color: var(--brand-green); }
-    .problem-card h3 { margin: 14px 0 10px; font-size: 1.35rem; letter-spacing: -0.025em; }
-    .problem-card p { margin: 0; color: var(--muted); font-size: 0.91rem; }
-    .featured p { color: #dbe8f2; }
 
     .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: pipeline; }
     .pipe-step { position: relative; min-height: 190px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); counter-increment: pipeline; }
@@ -207,7 +187,6 @@
     .demo-copy p { color: #dbe8f2; }
     .demo-list { margin: 28px 0 0; padding: 0; list-style: none; }
     .demo-list li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.17); font-size: 0.87rem; }
-    .demo-list span { color: var(--brand-green); font-weight: 850; }
     .demo-video-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; color: var(--brand-green); font-weight: 750; text-decoration: none; border-bottom: 1px solid rgba(180,225,20,.4); padding-bottom: 2px; }
     .demo-video-link:hover { color: var(--white); border-color: var(--white); }
     .table-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
@@ -221,23 +200,9 @@
     .comparison-table td:not(:first-child) { font-variant-numeric: tabular-nums; font-weight: 750; }
     .source-line { padding: 16px 22px; border-top: 1px solid var(--line); color: var(--muted); background: var(--soft); font-size: 0.73rem; }
 
-    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .timeline-card { position: relative; min-height: 310px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
-    .timeline-card.current { border-top: 6px solid var(--brand-green); box-shadow: 0 14px 35px rgba(10, 50, 85, 0.08); }
-    .timeline-tag { display: inline-flex; padding: 5px 10px; border-radius: 999px; color: var(--muted); background: var(--soft); font-size: 0.67rem; font-weight: 850; }
-    .timeline-card.current .timeline-tag { color: var(--brand-deep-blue); background: rgba(180, 225, 20, 0.26); }
-    .timeline-card h3 { margin: 28px 0 9px; font-size: 1.32rem; }
-    .timeline-card p { margin: 0; color: var(--muted); font-size: 0.87rem; }
-    .timeline-decision { position: absolute; left: 28px; right: 28px; bottom: 26px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--brand-deep-blue); font-size: 0.78rem; font-weight: 800; }
-
-    .evaluation-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .score-card { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
-    .score-card .scope { color: var(--muted); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; }
-    .score-card strong { display: block; margin-top: 20px; color: var(--brand-deep-blue); font-size: 2rem; line-height: 1; letter-spacing: -0.05em; }
-    .score-card p { margin: 12px 0 0; color: var(--muted); font-size: 0.78rem; }
-    .score-card.headline { border-color: var(--brand-deep-blue); box-shadow: inset 0 5px 0 var(--brand-deep-blue); }
-    .score-card.adaptive { border-style: dashed; }
-    .evaluation-warning { margin-top: 20px; padding: 18px 20px; border-radius: 14px; background: #fff7e9; color: #744600; font-size: 0.84rem; }
+    .model-decision { margin: 22px 0 0; color: var(--muted); max-width: 82ch; }
+    .model-decision strong { color: var(--brand-deep-blue); }
+    .model-decision + .hero-actions { margin-top: 19px; }
 
     .failure-grid { display: grid; gap: 15px; }
     .failure-card { display: grid; grid-template-columns: 0.62fr 1fr 1fr; gap: 24px; padding: 24px 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
@@ -245,13 +210,6 @@
     .failure-card h4 { margin: 0 0 6px; color: var(--muted); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
     .failure-card p { margin: 0; color: var(--muted); font-size: 0.83rem; }
     .failure-card .resolution p { color: var(--ink); }
-
-    .limits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .limit-card { padding: 27px; border: 1px solid var(--line); border-radius: var(--radius); }
-    .limit-card h3 { margin: 0 0 10px; font-size: 1.12rem; }
-    .limit-card p { margin: 0; color: var(--muted); font-size: 0.86rem; }
-    .limit-card.no-go { border-color: #f0c6ca; background: #fff7f7; }
-    .limit-card.next { border-color: #cee7a2; background: #fbfff3; }
 
     .reproduce { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 28px; align-items: start; }
     .reproduce-copy h3 { margin: 0; font-size: 1.6rem; }
@@ -271,14 +229,10 @@
     @media (max-width: 960px) {
       .hero-grid, .demo-grid, .reproduce { grid-template-columns: 1fr; }
       .hero-grid { gap: 50px; }
-      .section-head { grid-template-columns: 1fr; gap: 12px; }
       .pipeline { grid-template-columns: repeat(2, 1fr); }
       .pipe-step:not(:nth-child(4n))::after { display: none; }
       .data-flow { grid-template-columns: 1fr; padding: 18px; }
       .data-stage::after { display: none; }
-      .timeline { grid-template-columns: 1fr; }
-      .timeline-card { min-height: 270px; }
-      .evaluation-grid { grid-template-columns: repeat(2, 1fr); }
       .failure-card { grid-template-columns: 1fr 1fr; }
       .failure-card > h3 { grid-column: 1 / -1; }
     }
@@ -295,14 +249,8 @@
       .hero h1 { font-size: clamp(2.2rem, 11vw, 3.5rem); }
       .hero-description { font-size: 0.97rem; }
       .answer-card { padding: 21px; }
-      .metrics { grid-template-columns: repeat(2, 1fr); }
-      .metric { padding: 22px 15px 22px 0; }
-      .metric + .metric { padding-left: 15px; }
-      .metric:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
-      .metric:nth-child(4) { border-top: 1px solid var(--line); }
       .section { padding: 72px 0; }
-      .problem-grid, .pipeline, .evaluation-grid, .limits-grid { grid-template-columns: 1fr; }
-      .problem-card { min-height: auto; }
+      .pipeline { grid-template-columns: 1fr; }
       .pipe-step { min-height: 160px; }
       .comparison-table th, .comparison-table td { padding: 12px 10px; font-size: 0.76rem; }
       .failure-card { grid-template-columns: 1fr; }
@@ -323,16 +271,13 @@
       .site-header { position: static !important; backdrop-filter: none !important; }
       html { scroll-behavior: auto; }
       .hero-grid, .demo-grid, .reproduce { grid-template-columns: 1fr !important; gap: 24px !important; }
-      .pipeline, .problem-grid, .evaluation-grid, .limits-grid { grid-template-columns: repeat(2, 1fr) !important; }
-      .timeline { grid-template-columns: 1fr !important; }
-      .metrics { grid-template-columns: repeat(2, 1fr) !important; }
+      .pipeline { grid-template-columns: repeat(2, 1fr) !important; }
       .failure-card { grid-template-columns: 1fr !important; }
       .data-flow { grid-template-columns: 1fr !important; padding: 16px !important; }
       .data-stage::after { display: none !important; }
       .section { padding: 26px 0 !important; }
       .hero { padding: 0 0 26px !important; }
-      .problem-card, .pipe-step, .timeline-card, .score-card, .failure-card,
-      .limit-card, .code-card, .answer-card, .table-card, .metric, .data-stage {
+      .pipe-step, .failure-card, .code-card, .answer-card, .table-card, .data-stage {
         break-inside: avoid;
       }
       h1, h2, h3, .section-head { break-after: avoid; }
@@ -358,8 +303,8 @@
         <a href="#data">데이터</a>
         <a href="#architecture">파이프라인</a>
         <a href="#demo">데모</a>
-        <a href="#evaluation">평가</a>
-        <a href="#decisions">설계 판단</a>
+        <a href="#model-selection">모델 선택</a>
+        <a href="#failures">실패 분석</a>
         <a class="nav-cta" href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/tree/main" target="_blank" rel="noreferrer">GitHub</a>
       </nav>
     </div>
@@ -369,82 +314,36 @@
     <section class="hero" id="top">
       <div class="shell hero-grid">
         <div>
-          <p class="eyebrow">Local · Evidence-grounded · Evaluation-driven</p>
           <h1>공식 문서의 사실을<br><em>근거와 함께</em> 답합니다.</h1>
-          <p class="hero-description">던전앤파이터 공식 문서를 검색하고, 답의 숫자·날짜·표를 검증한 뒤 원문 좌표까지 복원하는 로컬 QA/RAG 시스템입니다. 높은 점수만 고르는 대신 실패 원인과 기각한 개선안까지 재현 가능하게 남겼습니다.</p>
+          <p class="hero-description">던전앤파이터 공식 문서에서 답을 찾고, 인용한 표 행과 본문을 함께 보여주는 로컬 RAG입니다. 입장 조건과 보상 수량을 구분하고, 요청한 근거가 부족하면 답변을 보류합니다.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#demo">답변 흐름 보기</a>
-            <a class="button" href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/blob/main/PORTFOLIO.md" target="_blank" rel="noreferrer">기술 보고서</a>
+            <a class="button" href="#model-selection">모델 선택 근거</a>
           </div>
           <p class="hero-note">개인 기술 포트폴리오 · 넥슨 및 네오플의 공식 서비스가 아닙니다.</p>
         </div>
 
-        <aside class="answer-card" aria-label="실제 답변 구조 예시">
+        <aside class="answer-card" aria-label="안톤 토벌전 실제 답변 예시">
           <div class="window-bar">
-            <span class="window-title">PRODUCT FREE RAG v1</span>
-            <span class="status-pill">PARTIAL · 안전한 범위만</span>
+            <span class="window-title">안톤 토벌전</span>
+            <span class="status-pill">부분 답변</span>
           </div>
-          <div class="question-box">“미카엘라 레이드 하드와 일반의 보상 차이 알려줘.”</div>
+          <div class="question-box">“안톤 토벌전은 던전 한 곳당 마그토늄 몇 개를 소모해?”</div>
           <div class="evidence-list">
-            <div class="evidence"><strong>E1</strong><span>광휘의 잔재 · 일반 40개 · 하드 90개</span></div>
-            <div class="evidence"><strong>E2</strong><span>초월의 의지 · 일반 200개 · 하드 200개</span></div>
+            <div class="evidence"><strong>E1</strong><span>입장 재료 표 · 던전당 마그토늄 8개</span></div>
           </div>
           <div class="answer-result">
-            <span>VERIFIED ANSWER</span>
-            <p>광휘의 잔재는 일반 40개, 하드 90개입니다. 초월의 의지는 일반과 하드 모두 200개입니다.</p>
+            <span>Qwen3-8B 검증 답변</span>
+            <p>입장 재료: 던전당 마그토늄 8개</p>
           </div>
-          <div class="citation">서버가 공식 가이드의 표 행과 원문 좌표를 복원</div>
+          <div class="citation"><a href="https://df.nexon.com/guide?no=1311">공식 가이드의 던전 정보 표</a> · 2026-12-14 격리 실행</div>
         </aside>
-      </div>
-    </section>
-
-    <section class="metric-strip" aria-label="핵심 프로젝트 수치">
-      <div class="shell metrics">
-        <div class="metric"><strong>996</strong><span>공식 문서</span></div>
-        <div class="metric"><strong>3,925</strong><span>검색용 청크</span></div>
-        <div class="metric"><strong><a class="metric-badge-link" href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/actions/workflows/tests.yml"><img class="metric-badge" src="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/actions/workflows/tests.yml/badge.svg" alt="tests workflow status" /></a></strong><span>전체 회귀(실시간, README 상세)</span></div>
-        <div class="metric"><strong>0</strong><span>유료 생성 API 호출</span></div>
-      </div>
-    </section>
-
-    <section class="section" id="overview">
-      <div class="shell">
-        <div class="section-head">
-          <div class="section-index">01 · Problem</div>
-          <div>
-            <h2 class="section-title">관련 문서를 찾는 것만으로는<br>정답이 되지 않았습니다.</h2>
-            <p class="section-description">게임 문서는 같은 숫자도 조건과 개정 시점에 따라 의미가 달라집니다. 검색·생성·검증·인용을 분리해 어느 단계에서 답이 사라졌는지 추적했습니다.</p>
-          </div>
-        </div>
-        <div class="problem-grid">
-          <article class="problem-card featured">
-            <span class="card-label">CONDITION BINDING</span>
-            <h3>같은 스킬 이름, 다른 조건</h3>
-            <p>평시 값과 특정 개화 조건의 값이 한 문서에 함께 있으면, 숫자는 모두 근거에 존재해도 조건을 놓친 오답이 만들어집니다.</p>
-          </article>
-          <article class="problem-card">
-            <span class="card-label">TABLE STRUCTURE</span>
-            <h3>표의 구조가 곧 의미</h3>
-            <p>rowspan·colspan을 잃으면 아이템·난이도·수량의 연결이 끊어집니다. 완전한 표와 검색용 atomic row를 함께 보존했습니다.</p>
-          </article>
-          <article class="problem-card">
-            <span class="card-label">TIME & REVISION</span>
-            <h3>게시일과 적용일은 다릅니다</h3>
-            <p>현재·최신·진행 중 같은 집합 질문은 메타데이터로 계산하고, 특정 문서의 사실은 일반 검색으로 분리했습니다.</p>
-          </article>
-          <article class="problem-card">
-            <span class="card-label">HONEST EVALUATION</span>
-            <h3>채점기도 틀릴 수 있습니다</h3>
-            <p>동일한 봉인 출력이 자동 채점 7/32, 사람 원문 감수 20/32였습니다. 자동 점수와 의미 품질을 같은 숫자로 부르지 않았습니다.</p>
-          </article>
-        </div>
       </div>
     </section>
 
     <section class="section" id="data">
       <div class="shell">
         <div class="section-head">
-          <div class="section-index">02 · Data</div>
           <div>
             <h2 class="section-title">원문 좌표를 잃지 않고<br>문서를 청크로 쪼갭니다.</h2>
             <p class="section-description">996개 문서·3,925개 청크는 추상적인 숫자가 아닙니다. 아래는 03 데모에서 답변한 바로 그 표가 실제 코퍼스에서 원문 HTML → 청크 → 검색 인덱스 텍스트로 바뀌는 과정입니다.</p>
@@ -500,33 +399,31 @@
     <section class="section section-soft" id="architecture">
       <div class="shell">
         <div class="section-head">
-          <div class="section-index">03 · Architecture</div>
           <div>
             <h2 class="section-title">모델은 해석하고,<br>서버는 근거를 지킵니다.</h2>
-            <p class="section-description">질문 의미를 규칙으로 모두 선점하지 않습니다. 검색된 근거를 짧게 제공하고, 생성은 한 번만 호출하며, 값과 인용은 결정적으로 검증합니다.</p>
+            <p class="section-description">최신 공지와 이벤트 목록은 문서 메타데이터에서 읽습니다. 일반 질문은 검색한 근거로 답을 작성하고 서버가 값과 출처를 검증합니다.</p>
           </div>
         </div>
         <div class="pipeline" aria-label="Product Free RAG v1 파이프라인">
           <article class="pipe-step"><h3>질문 정규화</h3><p>Unicode와 띄어쓰기 변형을 정규화합니다.</p></article>
           <article class="pipe-step"><h3>메타데이터 분기</h3><p>집합 연산 질문만 별도 계산 경로로 보냅니다.</p></article>
-          <article class="pipe-step"><h3>Hybrid 검색</h3><p>BM25 20 + BGE-M3 20을 0.25 / 0.75로 결합합니다.</p></article>
-          <article class="pipe-step"><h3>BGE reranker</h3><p>요구별 후보를 재정렬하고 parent당 최대 2개를 남깁니다.</p></article>
-          <article class="pipe-step highlight"><h3>Atomic evidence</h3><p>관련 문장·표 행을 E1~E8로 압축합니다.</p></article>
-          <article class="pipe-step highlight"><h3>조건부 응답</h3><p>구조가 충분한 표는 서버, 나머지만 Qwen3 8B가 답합니다.</p></article>
-          <article class="pipe-step"><h3>Bounded verifier</h3><p>E번호·숫자·날짜·화폐·질문 관계를 검사합니다.</p></article>
+          <article class="pipe-step"><h3>Hybrid 검색</h3><p>BM25와 BGE-M3로 키워드와 의미가 맞는 문서를 찾습니다.</p></article>
+          <article class="pipe-step"><h3>BGE reranker</h3><p>질문에 가까운 문서와 청크를 우선합니다.</p></article>
+          <article class="pipe-step highlight"><h3>근거 선별</h3><p>관련 문장과 표 행에 E번호를 부여합니다.</p></article>
+          <article class="pipe-step highlight"><h3>조건부 응답</h3><p>서버가 구조화된 근거를 직접 읽거나, Qwen3-8B에 근거를 전달합니다.</p></article>
+          <article class="pipe-step"><h3>답변 검증</h3><p>E번호·숫자·날짜·화폐·질문 관계를 검사합니다.</p></article>
           <article class="pipe-step final"><h3>인용·표 복원</h3><p>서버가 보존한 원문 좌표와 완전한 표를 렌더링합니다.</p></article>
         </div>
-        <div class="pipeline-note"><strong>핵심 경계:</strong> 순수한 2축 O/X 비교표와 구조가 충분한 종류·보상 표는 Qwen을 호출하지 않습니다. 수량·혼합·모호 문맥만 생성 모델로 폴백합니다.</div>
+        <div class="pipeline-note">최신 이벤트는 시작일로, 최신 공지는 게시일로 정렬합니다.</div>
       </div>
     </section>
 
     <section class="section" id="demo">
       <div class="shell">
         <div class="section-head">
-          <div class="section-index">04 · Demo</div>
           <div>
-            <h2 class="section-title">표를 다시 쓰게 하지 않고<br>원문 구조를 복원합니다.</h2>
-            <p class="section-description">Qwen이 긴 표를 재작성하면 열 혼동과 숫자 오류가 생깁니다. 표의 주어와 행 관계가 충분할 때 서버가 원문 값을 그대로 렌더링합니다.</p>
+            <h2 class="section-title">공식 표를 복원한 답변 예시</h2>
+            <p class="section-description">같은 보상의 일반·하드 수량을 공식 표에서 읽고, 답변에 사용한 행을 인용으로 연결합니다.</p>
           </div>
         </div>
         <div class="demo-grid">
@@ -534,15 +431,15 @@
             <h3>미카엘라 보상 비교</h3>
             <p>신규 복합 표가 기존 파서의 병합셀 손실을 드러냈습니다. 표 구조와 검증 단위를 함께 고쳐 절대 보상을 “추가 보상”으로 오해하지 않게 했습니다.</p>
             <ul class="demo-list">
-              <li><span>01</span> rowspan·colspan을 해석해 완전한 행 생성</li>
-              <li><span>02</span> 같은 품목의 일반·하드 값을 한 근거로 결속</li>
-              <li><span>03</span> 근거에 없는 차이값은 새로 계산하지 않음</li>
-              <li><span>04</span> 공식 원문 좌표로 인용 복원</li>
+              <li>rowspan·colspan을 해석해 완전한 행 생성</li>
+              <li>같은 품목의 일반·하드 값을 한 근거로 결속</li>
+              <li>근거에 없는 차이값은 새로 계산하지 않음</li>
+              <li>공식 원문 좌표로 인용 복원</li>
             </ul>
-            <a class="demo-video-link" href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/releases/tag/demo-recording-20260812" target="_blank" rel="noreferrer">▶ 전체 데모 영상 보기 (7:40, 고정 질문 10개)</a>
+            <a class="demo-video-link" href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/releases/tag/demo-recording-20260812" target="_blank" rel="noreferrer">8월 데모 영상 보기 · 7분 40초</a>
           </div>
           <div class="table-card">
-            <div class="table-card-head"><strong>서버가 복원한 비교 행</strong><span>REJECTED CLAIMS · 0</span></div>
+            <div class="table-card-head"><strong>서버가 복원한 비교 행</strong><span>공식 가이드</span></div>
             <table class="comparison-table">
               <thead><tr><th>아이템</th><th>일반</th><th>하드</th></tr></thead>
               <tbody>
@@ -550,137 +447,79 @@
                 <tr><td>초월의 의지</td><td>200개</td><td>200개</td></tr>
               </tbody>
             </table>
-            <div class="source-line">근거: 정식 라이브 가이드의 구조화된 표 행 · 상태는 확보된 근거 범위에 따라 partial</div>
+            <div class="source-line"><a href="https://df.nexon.com/guide?no=1539">무너진 성자 미카엘라 공식 가이드</a> · 대표 보상 행 두 개</div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-soft" id="decisions">
-      <div class="shell">
+    <section class="section section-soft" id="model-selection">
+      <div class="shell" id="decisions">
         <div class="section-head">
-          <div class="section-index">05 · Decisions</div>
-          <div>
-            <h2 class="section-title">성능이 기대와 다를 때<br>설계를 세 번 바꿨습니다.</h2>
-            <p class="section-description">계획한 마지막 단계를 채웠다는 이유로 채택하지 않았습니다. 고정된 end-task gate와 실패 분석으로 다음 구조를 선택했습니다.</p>
-          </div>
+          <h2 class="section-title">왜 Qwen3-8B를 유지했나</h2>
+          <p class="section-description">9개 모델을 후보로 두고 7개를 같은 GPU 조건에서 실행했습니다. 그중 Qwen3-8B와 Gemma 4 E4B는 실제 검색부터 인용까지 다시 비교했습니다. 두 모델의 근거와 프롬프트를 문항별로 고정했습니다.</p>
         </div>
-        <div class="timeline">
-          <article class="timeline-card">
-            <span class="timeline-tag">1막 · STOPPED</span>
-            <h3>SLM / LoRA</h3>
-            <p>형식 준수와 일부 Partial 처리는 개선됐지만 fresh false joint와 unsupported 거절 게이트를 통과하지 못했습니다.</p>
-            <div class="timeline-decision">결정 · blind 100문항을 열지 않고 제품 경로 중단</div>
-          </article>
-          <article class="timeline-card">
-            <span class="timeline-tag">2막 · PRESERVED</span>
-            <h3>Typed contract</h3>
-            <p>subject·relation·value를 강하게 검증해 sealed 37/64를 얻었지만, 알려지지 않은 관계 표현을 받기 어려웠습니다.</p>
-            <div class="timeline-decision">결정 · 연구 파이프라인으로 보존</div>
-          </article>
-          <article class="timeline-card current">
-            <span class="timeline-tag">3막 · CURRENT EXPERIMENT</span>
-            <h3>Product Free RAG v1</h3>
-            <p>질문 해석은 모델에 돌려주고, 서버는 짧은 근거·핵심값 검증·인용 복원에 집중했습니다.</p>
-            <div class="timeline-decision">결정 · 포트폴리오 GO / 제품 기본값 NO-GO</div>
-          </article>
+        <div class="table-card">
+          <div class="table-card-head"><strong>2026-12-14 로컬 개발 비교</strong><span>8,192 토큰 문맥</span></div>
+          <table class="comparison-table" aria-label="두 로컬 생성 모델의 표 질문 실측 비교">
+            <thead><tr><th scope="col">지표</th><th scope="col">Qwen3-8B</th><th scope="col">Gemma 4 E4B</th></tr></thead>
+            <tbody>
+              <tr><td>정답과 공식 인용 일치</td><td>6/6</td><td>5/6</td></tr>
+              <tr><td>적절한 보류</td><td>1/1</td><td>1/1</td></tr>
+              <tr><td>노출 오답</td><td>0</td><td>0</td></tr>
+              <tr><td>예열 후 전체 응답 중앙값</td><td>9.19초</td><td>8.93초</td></tr>
+              <tr><td>모델 VRAM</td><td>5.61 GiB</td><td>2.78 GiB</td></tr>
+            </tbody>
+          </table>
+          <div class="source-line">RTX 5070 Laptop에서 신규 표 질문 7개를 한 번씩 실행했습니다. 답할 수 있는 질문이 6개, 근거 부족 질문이 1개입니다.</div>
+        </div>
+        <p class="model-decision"><strong>운영은 Qwen3-8B를 유지했습니다.</strong> 인용이 정확한 답변이 한 건 더 많았습니다. Gemma는 모델 VRAM을 약 절반으로 줄여 경량 후보로 남겼습니다.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/blob/main/docs/model-selection.md">실험 조건과 모델 선택 기록</a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="evaluation">
+    <section class="section" id="failures">
       <div class="shell">
         <div class="section-head">
-          <div class="section-index">06 · Evaluation</div>
-          <div>
-            <h2 class="section-title">봉인 결과와 개발 진단을<br>섞지 않았습니다.</h2>
-            <p class="section-description">문항·정답 계약을 SHA로 동결하고 한 번 실행했습니다. 결과를 본 뒤 고친 실험은 adaptive로 분리해 공식 헤드라인을 바꾸지 않았습니다.</p>
-          </div>
-        </div>
-        <div class="evaluation-grid">
-          <article class="score-card">
-            <span class="scope">TYPED · SEALED</span>
-            <strong>37/64</strong>
-            <p>타입 계약 시스템의 공식 봉인 결과</p>
-          </article>
-          <article class="score-card">
-            <span class="scope">PRODUCT A6 · SEALED AUTO</span>
-            <strong>7/32</strong>
-            <p>표면값 중심 자동 채점 · 21.9%</p>
-          </article>
-          <article class="score-card headline">
-            <span class="scope">PRODUCT A6 · SEALED HUMAN</span>
-            <strong>20/32</strong>
-            <p>원문 대조 사람 감수 · 공식 헤드라인 62.5%</p>
-          </article>
-          <article class="score-card adaptive">
-            <span class="scope">PRODUCT A6 · ADAPTIVE</span>
-            <strong>24/32</strong>
-            <p>공개 문항 개발 진단 · 공식 성능 아님</p>
-          </article>
-        </div>
-        <div class="evaluation-warning"><strong>숫자 해석 제한:</strong> 37/64와 20/32는 서로 겹치지 않는 다른 벤치마크입니다. 난이도가 통제되지 않았으므로 두 시스템의 우열 비교에 사용하지 않습니다.</div>
-      </div>
-    </section>
-
-    <section class="section section-soft" id="failures">
-      <div class="shell">
-        <div class="section-head">
-          <div class="section-index">07 · Failure analysis</div>
-          <div>
-            <h2 class="section-title">오답보다 먼저<br>오답이 생긴 단계를 찾았습니다.</h2>
-            <p class="section-description">검색·근거 구성·생성·검증을 분리해 수정 범위를 좁혔습니다. 좋아진 결과뿐 아니라 과차단과 롤백도 같은 형식으로 기록했습니다.</p>
-          </div>
+          <h2 class="section-title">정답 표를 받고도 보류한 두 사례</h2>
+          <p class="section-description">같은 Gemma의 보류를 생성 초안과 검증 기록으로 추적하니 서로 다른 단계에서 답이 사라졌습니다.</p>
         </div>
         <div class="failure-grid">
           <article class="failure-card">
-            <h3>병합셀 표 손실</h3>
-            <div><h4>Root cause</h4><p>파서가 rowspan·colspan 관계를 잃어 품목·난이도·수량이 분리됨</p></div>
-            <div class="resolution"><h4>Resolution</h4><p>표 구조를 계산해 하나의 atomic row로 결속하고 비교 claim을 묶어 검증</p></div>
+            <h3>안톤 토벌전</h3>
+            <div><h4>검증에서 보류</h4><p>마그토늄 8개를 생성했지만 문서 경로를 붙인 주장과 피로도를 함께 설명한 주장이 모두 탈락했습니다.</p></div>
+            <div class="resolution"><h4>재검증</h4><p>입장 재료 표 행을 직접 인용한 8개 답안은 통과했고 9개는 차단됐습니다.</p></div>
           </article>
           <article class="failure-card">
-            <h3>정답 claim 과차단</h3>
-            <div><h4>Root cause</h4><p>slot 25의 정확한 네 번째 claim을 relevance threshold가 adaptive 3/3에서 반복 제거</p></div>
-            <div class="resolution"><h4>Lesson</h4><p>차단 수가 아니라 실제 오답 차단과 실제 정답 차단을 함께 측정</p></div>
+            <h3>유니크 특수장비 초월</h3>
+            <div><h4>생성에서 보류</h4><p>레어리티별 소울 40개가 있는 표 행을 받았지만, 모델이 답변 주장을 내지 않았습니다.</p></div>
+            <div class="resolution"><h4>재검증</h4><p>40개는 통과했고, 인접 열의 36개를 레어리티별 소울로 답하면 차단됐습니다.</p></div>
           </article>
-          <article class="failure-card">
-            <h3>잘못 설계한 갱신 게이트</h3>
-            <div><h4>Root cause</h4><p>동적 값으로 좌표가 바뀌는데도 과거 좌표 33/33 유지를 승격 조건으로 사용</p></div>
-            <div class="resolution"><h4>Resolution</h4><p>좌표 유지율을 관측값으로 강등하고, 정답 본문·revision·인용 복원을 실제 게이트로 변경</p></div>
-          </article>
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/blob/main/docs/table-qa-case-study.md">공식 근거와 실패 분석 보기</a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="limits">
+    <section class="section section-soft" id="evaluation">
       <div class="shell">
         <div class="section-head">
-          <div class="section-index">08 · Limits</div>
-          <div>
-            <h2 class="section-title">공개는 가능하지만,<br>제품 기본값은 아닙니다.</h2>
-            <p class="section-description">실험 경로를 완성품처럼 포장하지 않습니다. 현재 결과가 말할 수 있는 범위와 다음 승격 조건을 함께 공개합니다.</p>
-          </div>
+          <h2 class="section-title">평가 기록과 범위</h2>
+          <p class="section-description">공개 A6 봉인 평가에서 사람이 32개 답변을 원문과 대조해 20개를 정답으로 판정했습니다. 위 12월 비교는 별도로 작성한 개발용 표 질문을 대상으로 했습니다. 두 결과의 문항과 실행 버전이 다릅니다.</p>
         </div>
-        <div class="limits-grid">
-          <article class="limit-card no-go">
-            <h3>현재 NO-GO</h3>
-            <p>sealed 사람 감수 20/32는 목표 80%에 미달합니다. unsupported overclaim, 조건·주어 결속, 모호한 clarification 선택지 문제도 남아 있습니다.</p>
-          </article>
-          <article class="limit-card next">
-            <h3>다음 승격 조건</h3>
-            <p>새로운 사람 검수 봉인 세트에서 정확도·false-full·overclaim·인용·지연을 다시 측정하고, 코퍼스 revision 승격과 롤백을 자동화해야 합니다.</p>
-          </article>
-        </div>
+        <a class="button" href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/blob/main/PORTFOLIO.md#8-3막--product-free-rag-현재">A6 평가 방법과 결과</a>
       </div>
     </section>
 
-    <section class="section section-soft" id="reproduce">
+    <section class="section" id="reproduce">
       <div class="shell reproduce">
         <div class="reproduce-copy">
-          <div class="section-index">09 · Reproduce</div>
           <h3>GPU 없이 회귀를,<br>로컬 모델로 실제 질문을.</h3>
-          <p>회귀 테스트는 생성 모델을 모킹해 Ollama·GPU·인터넷 없이 실행됩니다. 실제 데모는 약 10GB의 로컬 Qwen3 8B 모델이 필요합니다.</p>
-          <a class="button" href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/tree/main" target="_blank" rel="noreferrer">저장소 열기</a>
+          <p>의존성을 설치한 뒤 모델과 GPU 없이 회귀 테스트를 실행할 수 있습니다. 실제 질의응답은 로컬 Ollama와 Qwen3-8B를 사용합니다.</p>
+          <a class="button" href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/blob/main/README.md#재현과-기록">설치와 재현 방법</a>
         </div>
         <div class="code-stack">
           <div class="code-card"><code>python -m pytest tests/v3 -q</code><button class="copy-button" type="button" data-copy="python -m pytest tests/v3 -q">복사</button></div>
@@ -697,7 +536,7 @@
         <p class="footer-copy">본 페이지는 개인이 제작한 기술 포트폴리오이며 넥슨·네오플의 공식 서비스가 아닙니다. 게임 콘텐츠와 공식 문서의 권리는 네오플에 있습니다.</p>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/blob/main/PORTFOLIO.md" target="_blank" rel="noreferrer">Full Report</a>
+        <a href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/blob/main/PORTFOLIO.md" target="_blank" rel="noreferrer">기술 보고서</a>
         <a href="https://github.com/kimtaehoon1107-gif" target="_blank" rel="noreferrer">GitHub</a>
       </div>
     </div>
