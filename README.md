@@ -2,24 +2,19 @@
 
 던파 공식 문서에서 질문에 맞는 근거를 찾아 **답변과 원문 인용**을 함께 보여주는 로컬 RAG입니다. 입장과 권장, 표의 행과 열처럼 서로 다른 조건을 구분하고, 필요한 근거가 없으면 답변을 보류합니다.
 
-[제출용 페이지](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/) · [데모 영상](https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/releases/tag/demo-recording-20260812) · [모델 선택 기록](docs/model-selection.md) · [표 QA 사례](docs/table-qa-case-study.md)
+[제출용 페이지](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/) · [최신 데모 · 68초](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/#demo) · [모델 선택 기록](docs/model-selection.md) · [표 QA 사례](docs/table-qa-case-study.md)
 
-## 답변이 만들어지는 과정
+## 최신 UI 데모 · 68초
 
-```mermaid
-flowchart LR
-    A["공식 문서 수집·정규화"] --> B["검색 인덱스"]
-    Q["질문"] --> C["질문 유형 분류"]
-    B --> D["검색·재순위화"]
-    C -->|"최신 공지·이벤트 목록"| E["문서 메타데이터 조회"]
-    C -->|"일반 질문"| D
-    D --> F["표 행·본문 근거 선택"]
-    F --> G["Qwen3-8B가 답안 작성"]
-    F -->|"검증 가능한 구조화 근거"| H
-    G --> H["주장과 인용 검증"]
-    E --> I["답변·보류·공식 인용"]
-    H --> I
-```
+[<img src="docs/assets/dnf-rag-demo-20261214-poster.webp" width="550" alt="아라드 기록 보관소 데모 재생">](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/#demo)
+
+공식 보상표에서 태초 계시의 서 **2,500개·계정당 1회**를 확인하고, 인용 링크로 원문을 엽니다. 미카엘라 레이드 권장 명성 질문은 공식 근거가 부족해 보류합니다. 영상에서 응답 대기 구간을 편집했습니다.
+
+## 전체 파이프라인
+
+[<img src="docs/assets/dnf-rag-pipeline-20261214.webp" width="680" alt="질문 유형이 공식 데이터 조회와 일반 검색으로 갈라지고, 답변 또는 보류로 이어지는 흐름">](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/docs/pipeline.html)
+
+[코퍼스 갱신과 질의응답 흐름 전체 보기](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/docs/pipeline.html)
 
 ## 평가에서 확인한 점
 

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>던파 공식 문서 QA 파이프라인</title>
+<style>
+:root{color-scheme:light;--surface:#fff;--soft:#f3f7fa;--ink:#0a3255;--muted:#475d70;--line:#bdcddb;--accent:#547419;--tint:#f1f7df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font-family:Pretendard,"Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.6;word-break:keep-all}
+main{max-width:1160px;margin:0 auto;padding:16px 16px 24px}
+.page-head{padding:19px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,43px);line-height:1.25;letter-spacing:-.035em}
+h2{font-size:clamp(21px,3vw,29px);letter-spacing:-.03em}
+h3{font-size:15px}
+p{color:var(--muted)}
+.page-head p,.figure-intro{margin-top:6px}
+.page-head a{display:inline-block;margin-top:12px;color:var(--ink);font-weight:700}
+.diagram + .diagram{margin-top:22px}
+.figure-intro{margin-bottom:11px;font-size:15px}
+figure{margin:0;border:1px solid var(--line);border-radius:8px}
+.diagram-scroll{overflow-x:auto;max-width:100%;border-radius:8px 8px 0 0}
+svg{display:block;width:100%;min-width:960px;height:auto;background:#fbfdfe}
+.node{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.active-node{fill:var(--tint);stroke:var(--accent);stroke-width:1.5}
+.svg-title{fill:var(--ink);font-size:22px;font-weight:750;letter-spacing:-.6px}
+.svg-sub{fill:var(--muted);font-size:16px}
+.svg-lane{fill:var(--ink);font-size:17px;font-weight:750}
+.svg-note{fill:var(--muted);font-size:15px}
+.edge{fill:none;stroke:#50697d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.edge-accent{stroke:var(--accent)}
+.edge-label{fill:var(--muted);font-size:14px;font-weight:700}
+.label-mask{fill:#fbfdfe}
+.svg-rule{stroke:#d5e0e8;stroke-width:1}
+figcaption{padding:10px 15px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.compact{display:none}
+body:has(#embed:target) .page-head{display:none}
+body:has(#embed:target) main{padding:2px 0 4px}
+@media(max-width:980px){
+ .wide{display:none}
+ .compact{display:block}
+ .compact ol{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+ .compact ol li{position:relative;padding:10px 12px;background:var(--soft);border:1px solid var(--line);border-radius:6px}
+ .compact ol li+li::before{position:absolute;content:"↓";color:var(--muted);top:-17px;left:calc(50% - 5px);font-size:13px;line-height:16px}
+ .compact ol li:last-child,.mobile-output{background:var(--tint);border-color:var(--accent)}
+ .compact li p,.mobile-path p,.mobile-output p{font-size:13px}
+ .mobile-input,.mobile-output,.mobile-path{padding:10px 12px;border:1px solid var(--line);border-radius:6px}
+ .mobile-input{margin-bottom:14px;background:var(--soft)}
+ .mobile-paths{display:grid;gap:8px;margin-bottom:14px}
+ .mobile-path h3{margin-bottom:3px}
+ .mobile-path ol{margin-top:8px}
+ .mobile-path li:last-child{border-color:var(--line);background:var(--soft)}
+ .mobile-path li::before{left:16px!important}
+ .mobile-output{border-color:var(--accent)}
+}
+@media print{
+ main{max-width:none;padding:0}
+ .wide{display:block}
+ .compact{display:none}
+ svg{min-width:0}
+ .diagram{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="embed"></div>
+<main>
+<header class="page-head">
+<h1>던파 공식 문서 QA 파이프라인</h1>
+<p>공식 문서 갱신부터 답변과 인용까지</p>
+<a href="../#architecture">포트폴리오로 돌아가기</a>
+</header>
+<section class="diagram" aria-labelledby="corpus-heading">
+<h2 id="corpus-heading">코퍼스 갱신</h2>
+<p class="figure-intro">공식 문서의 표와 적용 시점을 보존하고, 검수한 스냅샷을 운영에 선택합니다.</p>
+<figure class="wide">
+<div class="diagram-scroll" tabindex="0" aria-label="공식 문서에서 운영 스냅샷까지 그림 영역">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="pipeline-corpus-title pipeline-corpus-desc">
+<title id="pipeline-corpus-title">공식 문서에서 운영 스냅샷까지</title>
+<desc id="pipeline-corpus-desc">공식 문서의 원본과 표 구조를 보존한 뒤 검색 인덱스를 만들고 검수한 후보를 운영 입력으로 선택합니다.</desc>
+<defs>
+  <marker id="pipeline-corpus-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#50697d" d="M0 0 L10 5 L0 10 z"/></marker>
+  <marker id="pipeline-corpus-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#547419" d="M0 0 L10 5 L0 10 z"/></marker>
+</defs>
+<text x="32" y="88" class="svg-lane">문서 확보와 검색 준비</text>
+<line x1="32" x2="928" y1="112" y2="112" class="svg-rule"/>
+<text x="32" y="328" class="svg-lane">검증 및 운영 반영</text>
+<line x1="32" x2="928" y1="350" y2="350" class="svg-rule"/>
+<text x="264" y="513" class="svg-note">답변 서버가 이 입력을 사용합니다.</text>
+<path class="edge" d="M224 190 H256" marker-end="url(#pipeline-corpus-arrow)"/><path class="edge" d="M456 190 H488" marker-end="url(#pipeline-corpus-arrow)"/><path class="edge" d="M688 190 H720" marker-end="url(#pipeline-corpus-arrow)"/><path class="edge" d="M824 236 V372" marker-end="url(#pipeline-corpus-arrow)"/><path class="edge" d="M728 426 H696" marker-end="url(#pipeline-corpus-arrow)"/><path class="edge edge-accent" d="M496 426 H464" marker-end="url(#pipeline-corpus-accent)"/>
+<g><rect class="label-mask" x="842" y="295" width="76" height="20" rx="2"/><text class="edge-label" x="880" y="310" text-anchor="middle">묶음 생성</text></g>
+<g><rect class="node" x="32" y="144" width="192" height="92" rx="8"/><text class="svg-title" x="128" y="186" text-anchor="middle">공식 문서</text><text class="svg-sub" x="128" y="213" text-anchor="middle">공지·이벤트·가이드·상점</text></g><g><rect class="node" x="264" y="144" width="192" height="92" rx="8"/><text class="svg-title" x="360" y="186" text-anchor="middle">수집·원본 보존</text><text class="svg-sub" x="360" y="213" text-anchor="middle">HTML·보상 상세·수집 시각</text></g><g><rect class="node" x="496" y="144" width="192" height="92" rx="8"/><text class="svg-title" x="592" y="186" text-anchor="middle">정규화·청킹</text><text class="svg-sub" x="592" y="213" text-anchor="middle">표 행·열·원문 위치 보존</text></g><g><rect class="node" x="728" y="144" width="192" height="92" rx="8"/><text class="svg-title" x="824" y="186" text-anchor="middle">검색 인덱스</text><text class="svg-sub" x="824" y="213" text-anchor="middle">BM25·BGE-M3 임베딩</text></g><g><rect class="node" x="728" y="380" width="192" height="92" rx="8"/><text class="svg-title" x="824" y="422" text-anchor="middle">후보 스냅샷</text><text class="svg-sub" x="824" y="449" text-anchor="middle">문서·청크·인덱스 해시</text></g><g><rect class="node" x="496" y="380" width="192" height="92" rx="8"/><text class="svg-title" x="592" y="422" text-anchor="middle">검수·승인</text><text class="svg-sub" x="592" y="449" text-anchor="middle">출처·검색·답변 회귀 확인</text></g><g><rect class="active-node" x="264" y="380" width="192" height="92" rx="8"/><text class="svg-title" x="360" y="422" text-anchor="middle">운영 스냅샷</text><text class="svg-sub" x="360" y="449" text-anchor="middle">선택 기록과 이전 버전 보존</text></g>
+
+</svg></div>
+<figcaption>같은 청크의 임베딩은 재사용하고, 검수 결과에 따라 후보를 승인하거나 기존 운영 입력을 유지합니다.</figcaption>
+</figure>
+<div class='compact'><ol><li><h3>공식 문서</h3><p>공지·이벤트·가이드·상점</p></li><li><h3>수집·원본 보존</h3><p>HTML·보상 상세·수집 시각</p></li><li><h3>정규화·청킹</h3><p>표 행·열·원문 위치 보존</p></li><li><h3>검색 인덱스</h3><p>BM25·BGE-M3 임베딩</p></li><li><h3>후보 스냅샷</h3><p>문서·청크·인덱스 해시</p></li><li><h3>검수·승인</h3><p>출처·검색·답변 회귀 확인</p></li><li><h3>운영 스냅샷</h3><p>선택 기록과 이전 버전 보존</p></li></ol></div>
+</section>
+<section class="diagram" aria-labelledby="runtime-heading">
+<h2 id="runtime-heading">질문에 답하는 과정</h2>
+<p class="figure-intro">목록과 정형 값은 공식 데이터에서 읽고, 일반 질문은 검색 근거를 바탕으로 답합니다.</p>
+<figure class="wide">
+<div class="diagram-scroll" tabindex="0" aria-label="질문에서 답변과 공식 인용까지 그림 영역">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="pipeline-runtime-title pipeline-runtime-desc">
+<title id="pipeline-runtime-title">질문에서 답변과 공식 인용까지</title>
+<desc id="pipeline-runtime-desc">목록과 확인 가능한 정형 값은 공식 데이터에서 찾고, 일반 질문은 검색 근거와 모델 답안을 검증한 뒤 답변 또는 보류로 표시합니다.</desc>
+<defs>
+  <marker id="pipeline-runtime-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#50697d" d="M0 0 L10 5 L0 10 z"/></marker>
+  <marker id="pipeline-runtime-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#547419" d="M0 0 L10 5 L0 10 z"/></marker>
+</defs>
+
+<path class="edge" d="M508 92 V108" marker-end="url(#pipeline-runtime-arrow)"/><path class="edge" d="M404 152 H164 Q156 152 156 160 V208" marker-end="url(#pipeline-runtime-arrow)"/><path class="edge" d="M508 192 V208" marker-end="url(#pipeline-runtime-arrow)"/><path class="edge" d="M508 300 V328" marker-end="url(#pipeline-runtime-arrow)"/><path class="edge" d="M632 376 H712" marker-end="url(#pipeline-runtime-arrow)"/><path class="edge" d="M508 416 V464" marker-end="url(#pipeline-runtime-arrow)"/><path class="edge" d="M824 416 V506 Q824 514 816 514 H640" marker-end="url(#pipeline-runtime-arrow)"/><path class="edge" d="M156 300 V464" marker-end="url(#pipeline-runtime-arrow)"/><path class="edge edge-accent" d="M384 514 H288" marker-end="url(#pipeline-runtime-accent)"/>
+<g><rect class="label-mask" x="202" y="119" width="166" height="20" rx="2"/><text class="edge-label" x="285" y="134" text-anchor="middle">목록·확정 가능한 정형 값</text></g><g><rect class="label-mask" x="523" y="192" width="91" height="20" rx="2"/><text class="edge-label" x="568" y="207" text-anchor="middle">일반 질문</text></g><g><rect class="label-mask" x="642" y="346" width="68" height="20" rx="2"/><text class="edge-label" x="676" y="361" text-anchor="middle">답안 작성</text></g><g><rect class="label-mask" x="521" y="433" width="128" height="20" rx="2"/><text class="edge-label" x="585" y="448" text-anchor="middle">서버가 직접 구성</text></g>
+<g><rect class="node" x="384" y="32" width="248" height="60" rx="24"/><text class="svg-title" x="508" y="70" text-anchor="middle">사용자 질문</text></g><g><rect class="node" x="32" y="216" width="248" height="84" rx="8"/><text class="svg-title" x="156" y="254" text-anchor="middle">공식 데이터 조회</text><text class="svg-sub" x="156" y="281" text-anchor="middle">목록·기간·확정된 표 셀</text></g><g><rect class="node" x="384" y="216" width="248" height="84" rx="8"/><text class="svg-title" x="508" y="254" text-anchor="middle">검색·재순위화</text><text class="svg-sub" x="508" y="281" text-anchor="middle">BM25·BGE-M3 → BGE reranker</text></g><g><rect class="node" x="384" y="336" width="248" height="80" rx="8"/><text class="svg-title" x="508" y="372" text-anchor="middle">공식 근거 선별</text><text class="svg-sub" x="508" y="399" text-anchor="middle">문장·표 행·조건</text></g><g><rect class="node" x="720" y="336" width="208" height="80" rx="8"/><text class="svg-title" x="824" y="372" text-anchor="middle">Qwen3-8B 답안</text><text class="svg-sub" x="824" y="399" text-anchor="middle">주장과 근거 ID</text></g><g><rect class="node" x="384" y="472" width="248" height="80" rx="8"/><text class="svg-title" x="508" y="508" text-anchor="middle">주장·인용 검증</text><text class="svg-sub" x="508" y="535" text-anchor="middle">대상·조건·값과 원문 위치</text></g><g><rect class="active-node" x="32" y="472" width="248" height="80" rx="8"/><text class="svg-title" x="156" y="508" text-anchor="middle">답변 또는 보류</text><text class="svg-sub" x="156" y="535" text-anchor="middle">확인한 범위와 공식 인용</text></g>
+<polygon class="node" points="508,112 612,152 508,192 404,152"/><text x="508" y="159" class="svg-title" text-anchor="middle">질문 유형</text>
+</svg></div>
+<figcaption>근거가 확인된 범위만 표시합니다. 입장 수치를 확인했어도 권장 수치의 근거가 없으면 해당 질문은 보류합니다.</figcaption>
+</figure>
+<div class="compact">
+<div class="mobile-input"><h3>사용자 질문 → 질문 유형 분류</h3></div>
+<div class="mobile-paths">
+<article class="mobile-path"><h3>목록·확정 가능한 정형 값</h3><p>공식 데이터에서 목록, 기간, 확인 가능한 표 값을 읽습니다.</p></article>
+<article class="mobile-path"><h3>일반 질문</h3>
+<ol><li><p>BM25·BGE-M3 검색 → BGE 재순위화</p></li>
+<li><p>공식 문장과 표 행을 근거로 선택</p></li>
+<li><p>서버에서 답변을 구성하거나 Qwen3-8B에 답안 요청</p></li>
+<li><p>대상·조건·값과 인용의 원문 위치 검증</p></li></ol></article>
+</div>
+<div class="mobile-output"><h3>답변 또는 보류</h3><p>공식 인용과 확인한 범위를 표시합니다. 근거가 부족한 요청은 보류합니다.</p></div>
+</div>
+</section>
+</main>
+</body>
+</html>
