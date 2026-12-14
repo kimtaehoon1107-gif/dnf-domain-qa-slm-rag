@@ -53,14 +53,14 @@ product_minimal_verifier.py:583  _cross_parent_structured_values_supported()
 
 ### 0-3. CUDA hook은 Ollama 상태를 기록하지 않음
 
-`record_cuda_memory_diagnostic()`([product_free_rag.py:1492](src/v3/product_free_rag.py:1492))
+`record_cuda_memory_diagnostic()`([당시 진단 함수](https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/blob/5727a6984286b4a826b493afcedd6e86357cf0da/src/v3/product_free_rag.py#L2081))
 전문 확인 결과 **Torch 메모리만** 담습니다. `ollama` 필드가 없습니다.
 기존 트레이스의 `ollama.size_vram`은 8/3 진단 러너가 별도로 붙인 값이었습니다.
 
 ### 0-4. `retrieval_ms` 분해 공식 오류
 
 `v1`의 `model_reload_ms + search_ms ≈ retrieval_ms`는 성립하지 않습니다.
-[product_free_rag.py:1882](src/v3/product_free_rag.py:1882)~[1923](src/v3/product_free_rag.py:1923)
+[당시 검색 지연 계측 코드](https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/blob/5727a6984286b4a826b493afcedd6e86357cf0da/src/v3/product_free_rag.py#L2716-L2738)
 사이에 다음이 전부 들어갑니다.
 
 ```
@@ -200,7 +200,7 @@ total_ms
 ### W0-3. VRAM 상태 기록 🔴
 
 `record_cuda_memory_diagnostic()`은 **Torch 메모리만** 기록합니다
-([product_free_rag.py:1492](src/v3/product_free_rag.py:1492)).
+([당시 진단 함수](https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/blob/5727a6984286b4a826b493afcedd6e86357cf0da/src/v3/product_free_rag.py#L2081)).
 두 가지를 모두 해야 합니다.
 
 ```
