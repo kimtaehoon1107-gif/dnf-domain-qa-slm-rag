@@ -157,7 +157,7 @@ v2의 세 eval json 파일에서 세부 지표를 직접 추출:
 
 **직접 검증하여 확정한 사항 (Codex 진단/리뷰의 후속 검증):**
 
-1. `retrieved_chunk_ids` 길이가 실제로 전부 3([outputs/tuned_slm_qwen_domain_gate_balanced_v2_eval.json](../outputs/tuned_slm_qwen_domain_gate_balanced_v2_eval.json)) — "gold missing 58/90"이 진짜로 top-3 후보군 자체에 없었다는 뜻임을 확인. reranker는 후보군 안에서만 순서를 바꾸므로 이 58개는 손댈 수 없음.
+1. `retrieved_chunk_ids` 길이가 실제로 전부 3(당시 로컬 산출물 `outputs/tuned_slm_qwen_domain_gate_balanced_v2_eval.json`) — "gold missing 58/90"이 진짜로 top-3 후보군 자체에 없었다는 뜻임을 확인. reranker는 후보군 안에서만 순서를 바꾸므로 이 58개는 손댈 수 없음.
 2. [src/run_tuned_slm_oracle_eval.py:33](../src/run_tuned_slm_oracle_eval.py) — `row.get("evidence_span") or chunk.get("text")`: oracle이 청크 전체가 아니라 미리 오려낸 정답 문장(평균 100~130자, 전체 청크는 1200자대)만 준다는 것을 확인. domain/official oracle=1.0은 "모델이 완벽하다"가 아니라 "노이즈 없는 정답 문장을 주면 형식적으로 잘 베낀다"는 뜻.
 3. `parsed_citation_hit = bool(expected_chunk_set & parsed_citations)`(집합 교집합) — 오답을 같이 인용해도 성공 처리되는 관대한 지표임을 확인.
 4. **직접 추가로 확정**: [data/processed/domain_raft_sample_expanded_gate_balanced.jsonl](../data/processed/domain_raft_sample_expanded_gate_balanced.jsonl)(v2 학습에 실제 사용된 456행)을 직접 분석 → citations가 있는 279행 **전부(100%) 정답 문서가 documents 리스트 1번 위치**, 문서 개수도 항상 3개(gold 1 + distractor 2, 추론 시 top_k=3과 정확히 대응). 즉 모델은 학습 중 "정답이 2번째/3번째에 있는" 상황을 **단 한 번도 경험한 적이 없음** → rank-1 copier 현상은 SLM의 한계가 아니라 **학습 데이터 설계 자체의 결과**임을 확정.
