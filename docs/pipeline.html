@@ -5,61 +5,101 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>던파 공식 문서 QA 파이프라인</title>
 <style>
-:root{color-scheme:light;--surface:#fff;--soft:#f3f7fa;--ink:#0a3255;--muted:#475d70;--line:#bdcddb;--accent:#547419;--tint:#f1f7df}
+:root{color-scheme:light;--paper:#fff;--ink:#102f49;--muted:#435e72;--line:#cbdce9;--panel:#f3f8fc;--accent:#09705d;--accent-soft:#eaf6ed;--warn:#7c5017;--warn-soft:#fff5e3}
 *{box-sizing:border-box}
-body{margin:0;background:var(--surface);color:var(--ink);font-family:Pretendard,"Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.6;word-break:keep-all}
-main{max-width:1160px;margin:0 auto;padding:16px 16px 24px}
-.page-head{padding:19px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(26px,4vw,43px);line-height:1.25;letter-spacing:-.035em}
-h2{font-size:clamp(21px,3vw,29px);letter-spacing:-.03em}
-h3{font-size:15px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Pretendard,"Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.6;word-break:keep-all}
+main{max-width:1160px;padding:20px;margin-inline:auto}
+h1,h2,h3,p,figure,fieldset,ol{margin:0}
+a{color:var(--ink);text-underline-offset:3px}
+.page-head{padding:14px 0 22px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.page-head a{display:inline-block;margin-top:8px;font-size:14px;font-weight:700}
+h1{font-size:clamp(27px,4vw,43px);line-height:1.25;letter-spacing:-.045em}
+h2{font-size:clamp(22px,3vw,31px);line-height:1.3;letter-spacing:-.035em}
 p{color:var(--muted)}
-.page-head p,.figure-intro{margin-top:6px}
-.page-head a{display:inline-block;margin-top:12px;color:var(--ink);font-weight:700}
-.diagram + .diagram{margin-top:22px}
-.figure-intro{margin-bottom:11px;font-size:15px}
-figure{margin:0;border:1px solid var(--line);border-radius:8px}
-.diagram-scroll{overflow-x:auto;max-width:100%;border-radius:8px 8px 0 0}
-svg{display:block;width:100%;min-width:960px;height:auto;background:#fbfdfe}
-.node{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
-.active-node{fill:var(--tint);stroke:var(--accent);stroke-width:1.5}
-.svg-title{fill:var(--ink);font-size:22px;font-weight:750;letter-spacing:-.6px}
-.svg-sub{fill:var(--muted);font-size:16px}
-.svg-lane{fill:var(--ink);font-size:17px;font-weight:750}
-.svg-note{fill:var(--muted);font-size:15px}
-.edge{fill:none;stroke:#50697d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.edge-accent{stroke:var(--accent)}
-.edge-label{fill:var(--muted);font-size:14px;font-weight:700}
-.label-mask{fill:#fbfdfe}
-.svg-rule{stroke:#d5e0e8;stroke-width:1}
-figcaption{padding:10px 15px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-.compact{display:none}
+.section-head{margin-bottom:11px}
+.section-head p{margin-top:5px;font-size:14px}
+section + section{margin-top:25px}
+.corpus-board{padding:17px;border:1px solid var(--line);border-radius:12px;background:#f7fbfd}
+.corpus-flow{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr 1.42fr 1fr 1fr;gap:19px}
+.corpus-flow li{position:relative;min-width:0;min-height:106px;padding:12px;border:1px solid var(--line);border-top:3px solid #6b879d;border-radius:8px;background:#fff}
+.corpus-flow strong,.corpus-flow span{display:block}
+.corpus-flow strong{font-size:16px;line-height:1.35}
+.corpus-flow span{margin-top:5px;font-size:13px;line-height:1.5;color:var(--muted)}
+.corpus-flow li:nth-last-child(2){border-top-color:#8c5b26}
+.corpus-flow li:last-child{background:var(--accent-soft);border-color:#8fb9a8;border-top-color:var(--accent)}
+.corpus-flow li:not(:last-child)::after{content:"";position:absolute;top:48px;right:-15px;width:9px;height:9px;border-top:2px solid #527188;border-right:2px solid #527188;transform:rotate(45deg)}
+.corpus-note{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
+.trace-picks{min-width:0;padding:0;border:0;margin-bottom:11px;display:flex;flex-wrap:wrap;gap:6px}
+.trace-picks legend{padding:0;margin-bottom:6px;color:var(--muted);font-size:13px;font-weight:700}
+.trace-choice{position:relative;display:inline-flex;min-width:0;cursor:pointer}
+.trace-choice input{position:absolute;inline-size:1px;block-size:1px;opacity:0}
+.trace-choice span{padding:6px 12px;border:1px solid var(--line);border-radius:7px;color:var(--muted);background:#fff;font-size:14px;font-weight:700}
+.trace-choice input:checked + span{background:var(--ink);border-color:var(--ink);color:#fff}
+.trace-choice input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.runtime-figure{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#f9fcff}
+.runtime-figure svg{display:block;width:100%;height:auto}
+.lane{stroke:#d4e2ed;stroke-width:1.2}
+.lane-direct{fill:#eaf4fb}
+.lane-search{fill:#edf4f8}
+.flow{fill:none;stroke:#587086;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#qa-map-arrow)}
+.module rect,.module polygon{fill:#fff;stroke:#9bb3c6;stroke-width:1.4}
+.module.input rect{fill:#102f49;stroke:#102f49}
+.module.input text{fill:#fff}
+.module.decision polygon{fill:#fff}
+.node-title{fill:var(--ink);font-size:19px;font-weight:750;letter-spacing:-.35px}
+.node-sub,.edge-label{fill:var(--muted);font-size:14px}
+.branch-label{fill:#244961;font-size:15px;font-weight:800}
+.center{text-anchor:middle}
+.route-note rect{fill:#edf4f8}
+.route-note text{fill:var(--warn);font-size:14px;font-weight:750}
+.result{fill:#fff;stroke:#a6bbc9;stroke-width:1.4}
+.result-option rect{stroke-width:1.4}
+.result-option.confirmed rect{fill:var(--accent-soft);stroke:#8fb9a8}
+.result-option.held rect{fill:var(--warn-soft);stroke:#d7af7b}
+.result-option.held text{fill:var(--warn)}
+.trace-summary{padding:9px 13px;border-top:1px solid var(--line);background:#fff;font-size:13px}
+.trace-summary p{display:none}
+.trace-summary .trace-all{display:block}
+.runtime:has(#show-direct:checked) .trace-all,.runtime:has(#show-hold:checked) .trace-all{display:none}
+.runtime:has(#show-direct:checked) .trace-direct,.runtime:has(#show-hold:checked) .trace-hold{display:block}
+.runtime:has(#show-direct:checked) .flow[data-route="direct"],
+.runtime:has(#show-hold:checked) .flow[data-route="hold"]{stroke:var(--accent);stroke-width:3.4;marker-end:url(#qa-map-selected)}
+.runtime:has(#show-direct:checked) .module[data-route="direct"] rect,
+.runtime:has(#show-direct:checked) .result-option[data-route="direct"] rect,
+.runtime:has(#show-hold:checked) .module[data-route="hold"] rect,
+.runtime:has(#show-hold:checked) .result-option[data-route="hold"] rect{stroke:var(--accent);stroke-width:2.7}
+.mobile-map{display:none}
 body:has(#embed:target) .page-head{display:none}
 body:has(#embed:target) main{padding:2px 0 4px}
-@media(max-width:980px){
- .wide{display:none}
- .compact{display:block}
- .compact ol{margin:0;padding:0;list-style:none;display:grid;gap:14px}
- .compact ol li{position:relative;padding:10px 12px;background:var(--soft);border:1px solid var(--line);border-radius:6px}
- .compact ol li+li::before{position:absolute;content:"↓";color:var(--muted);top:-17px;left:calc(50% - 5px);font-size:13px;line-height:16px}
- .compact ol li:last-child,.mobile-output{background:var(--tint);border-color:var(--accent)}
- .compact li p,.mobile-path p,.mobile-output p{font-size:13px}
- .mobile-input,.mobile-output,.mobile-path{padding:10px 12px;border:1px solid var(--line);border-radius:6px}
- .mobile-input{margin-bottom:14px;background:var(--soft)}
- .mobile-paths{display:grid;gap:8px;margin-bottom:14px}
- .mobile-path h3{margin-bottom:3px}
- .mobile-path ol{margin-top:8px}
- .mobile-path li:last-child{border-color:var(--line);background:var(--soft)}
- .mobile-path li::before{left:16px!important}
- .mobile-output{border-color:var(--accent)}
+@media(max-width:840px){
+ .corpus-flow{grid-template-columns:1fr;gap:7px}
+ .corpus-flow li{min-height:0;border-top:1px solid var(--line);border-left:3px solid #6b879d;padding:8px 10px}
+ .corpus-flow li:nth-last-child(2){border-top-color:var(--line);border-left-color:#8c5b26}
+ .corpus-flow li:last-child{border-left-color:var(--accent)}
+ .corpus-flow li:not(:last-child)::after{top:auto;right:auto;bottom:-7px;left:17px;width:5px;height:5px;transform:rotate(135deg);z-index:1}
+ .corpus-flow span{margin-top:1px}
+ .corpus-board{padding:11px}
+ .runtime-figure svg{display:none}
+ .mobile-map{display:grid;gap:7px;padding:9px}
+ .mobile-step,.mobile-lane,.mobile-result{padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff}
+ .mobile-step{font-size:14px;font-weight:750}
+ .mobile-lane h3{font-size:14px}
+ .mobile-lane p{font-size:13px;line-height:1.55}
+ .mobile-lane[data-route="direct"]{border-left:3px solid #5b8ba9}
+ .mobile-lane[data-route="hold"]{border-left:3px solid #7e93a3}
+ .mobile-result{display:flex;flex-wrap:wrap;gap:5px;background:#f6fafc}
+ .mobile-result span{padding:3px 8px;border-radius:4px;color:var(--ink);background:var(--accent-soft);font-size:13px;font-weight:700}
+ .mobile-result [data-route="hold"]{color:var(--warn);background:var(--warn-soft)}
+ .runtime:has(#show-direct:checked) .mobile-map [data-route="direct"],
+ .runtime:has(#show-hold:checked) .mobile-map [data-route="hold"]{outline:2px solid var(--accent);outline-offset:-2px}
+ .trace-choice span{padding:8px 10px;font-size:13px}
 }
 @media print{
  main{max-width:none;padding:0}
- .wide{display:block}
- .compact{display:none}
- svg{min-width:0}
- .diagram{break-inside:avoid}
+ .runtime-figure svg{display:block}
+ .mobile-map{display:none}
+ .trace-choice input:checked + span{color:var(--ink);background:#fff;border-color:var(--line)}
+ .runtime-figure{break-inside:avoid}
 }
 </style>
 </head>
@@ -68,67 +108,71 @@ body:has(#embed:target) main{padding:2px 0 4px}
 <main>
 <header class="page-head">
 <h1>던파 공식 문서 QA 파이프라인</h1>
-<p>공식 문서 갱신부터 답변과 인용까지</p>
-<a href="../#architecture">포트폴리오로 돌아가기</a>
+<a href="../#architecture">제출 페이지로 돌아가기</a>
 </header>
-<section class="diagram" aria-labelledby="corpus-heading">
+<section class="corpus" aria-labelledby="corpus-heading">
+<div class="section-head">
 <h2 id="corpus-heading">코퍼스 갱신</h2>
-<p class="figure-intro">공식 문서의 표와 적용 시점을 보존하고, 검수한 스냅샷을 운영에 선택합니다.</p>
-<figure class="wide">
-<div class="diagram-scroll" tabindex="0" aria-label="공식 문서에서 운영 스냅샷까지 그림 영역">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="pipeline-corpus-title pipeline-corpus-desc">
-<title id="pipeline-corpus-title">공식 문서에서 운영 스냅샷까지</title>
-<desc id="pipeline-corpus-desc">공식 문서의 원본과 표 구조를 보존한 뒤 검색 인덱스를 만들고 검수한 후보를 운영 입력으로 선택합니다.</desc>
-<defs>
-  <marker id="pipeline-corpus-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#50697d" d="M0 0 L10 5 L0 10 z"/></marker>
-  <marker id="pipeline-corpus-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#547419" d="M0 0 L10 5 L0 10 z"/></marker>
-</defs>
-<text x="32" y="88" class="svg-lane">문서 확보와 검색 준비</text>
-<line x1="32" x2="928" y1="112" y2="112" class="svg-rule"/>
-<text x="32" y="328" class="svg-lane">검증 및 운영 반영</text>
-<line x1="32" x2="928" y1="350" y2="350" class="svg-rule"/>
-<text x="264" y="513" class="svg-note">답변 서버가 이 입력을 사용합니다.</text>
-<path class="edge" d="M224 190 H256" marker-end="url(#pipeline-corpus-arrow)"/><path class="edge" d="M456 190 H488" marker-end="url(#pipeline-corpus-arrow)"/><path class="edge" d="M688 190 H720" marker-end="url(#pipeline-corpus-arrow)"/><path class="edge" d="M824 236 V372" marker-end="url(#pipeline-corpus-arrow)"/><path class="edge" d="M728 426 H696" marker-end="url(#pipeline-corpus-arrow)"/><path class="edge edge-accent" d="M496 426 H464" marker-end="url(#pipeline-corpus-accent)"/>
-<g><rect class="label-mask" x="842" y="295" width="76" height="20" rx="2"/><text class="edge-label" x="880" y="310" text-anchor="middle">묶음 생성</text></g>
-<g><rect class="node" x="32" y="144" width="192" height="92" rx="8"/><text class="svg-title" x="128" y="186" text-anchor="middle">공식 문서</text><text class="svg-sub" x="128" y="213" text-anchor="middle">공지·이벤트·가이드·상점</text></g><g><rect class="node" x="264" y="144" width="192" height="92" rx="8"/><text class="svg-title" x="360" y="186" text-anchor="middle">수집·원본 보존</text><text class="svg-sub" x="360" y="213" text-anchor="middle">HTML·보상 상세·수집 시각</text></g><g><rect class="node" x="496" y="144" width="192" height="92" rx="8"/><text class="svg-title" x="592" y="186" text-anchor="middle">정규화·청킹</text><text class="svg-sub" x="592" y="213" text-anchor="middle">표 행·열·원문 위치 보존</text></g><g><rect class="node" x="728" y="144" width="192" height="92" rx="8"/><text class="svg-title" x="824" y="186" text-anchor="middle">검색 인덱스</text><text class="svg-sub" x="824" y="213" text-anchor="middle">BM25·BGE-M3 임베딩</text></g><g><rect class="node" x="728" y="380" width="192" height="92" rx="8"/><text class="svg-title" x="824" y="422" text-anchor="middle">후보 스냅샷</text><text class="svg-sub" x="824" y="449" text-anchor="middle">문서·청크·인덱스 해시</text></g><g><rect class="node" x="496" y="380" width="192" height="92" rx="8"/><text class="svg-title" x="592" y="422" text-anchor="middle">검수·승인</text><text class="svg-sub" x="592" y="449" text-anchor="middle">출처·검색·답변 회귀 확인</text></g><g><rect class="active-node" x="264" y="380" width="192" height="92" rx="8"/><text class="svg-title" x="360" y="422" text-anchor="middle">운영 스냅샷</text><text class="svg-sub" x="360" y="449" text-anchor="middle">선택 기록과 이전 버전 보존</text></g>
-
-</svg></div>
-<figcaption>같은 청크의 임베딩은 재사용하고, 검수 결과에 따라 후보를 승인하거나 기존 운영 입력을 유지합니다.</figcaption>
-</figure>
-<div class='compact'><ol><li><h3>공식 문서</h3><p>공지·이벤트·가이드·상점</p></li><li><h3>수집·원본 보존</h3><p>HTML·보상 상세·수집 시각</p></li><li><h3>정규화·청킹</h3><p>표 행·열·원문 위치 보존</p></li><li><h3>검색 인덱스</h3><p>BM25·BGE-M3 임베딩</p></li><li><h3>후보 스냅샷</h3><p>문서·청크·인덱스 해시</p></li><li><h3>검수·승인</h3><p>출처·검색·답변 회귀 확인</p></li><li><h3>운영 스냅샷</h3><p>선택 기록과 이전 버전 보존</p></li></ol></div>
+<p>공식 문서를 검색할 수 있게 만들고, 검수한 후보를 운영에 반영합니다.</p>
+</div>
+<div class="corpus-board">
+<ol class="corpus-flow"><li><strong>공식 문서</strong><span>공지·이벤트·가이드·상점</span></li><li><strong>원본 보존</strong><span>HTML·표·수집 시각</span></li><li><strong>정규화·검색 인덱스</strong><span>표 구조와 문서 위치를 보존하고 BM25·BGE-M3 인덱스 생성</span></li><li><strong>후보 검수</strong><span>출처·해시·답변 회귀 확인</span></li><li><strong>운영 스냅샷</strong><span>승인된 입력으로 질의응답</span></li></ol>
+<p class="corpus-note"><strong>운영 반영 조건</strong> · 공식 출처와 원문 위치를 대조하고, 검색·답변 회귀를 확인합니다. 검수 결과에 따라 이전 스냅샷을 유지할 수 있습니다.</p>
+</div>
 </section>
-<section class="diagram" aria-labelledby="runtime-heading">
+<section class="runtime" aria-labelledby="runtime-heading">
+<div class="section-head">
 <h2 id="runtime-heading">질문에 답하는 과정</h2>
-<p class="figure-intro">목록과 정형 값은 공식 데이터에서 읽고, 일반 질문은 검색 근거를 바탕으로 답합니다.</p>
-<figure class="wide">
-<div class="diagram-scroll" tabindex="0" aria-label="질문에서 답변과 공식 인용까지 그림 영역">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="pipeline-runtime-title pipeline-runtime-desc">
-<title id="pipeline-runtime-title">질문에서 답변과 공식 인용까지</title>
-<desc id="pipeline-runtime-desc">목록과 확인 가능한 정형 값은 공식 데이터에서 찾고, 일반 질문은 검색 근거와 모델 답안을 검증한 뒤 답변 또는 보류로 표시합니다.</desc>
+<p>운영 스냅샷을 사용하는 두 답변 경로입니다. 영상 속 질문을 선택해 따라갈 수 있습니다.</p>
+</div>
+<fieldset class="trace-picks">
+<legend>예시 경로</legend>
+<label class="trace-choice"><input type="radio" name="trace" id="show-all" checked><span>전체 경로</span></label>
+<label class="trace-choice"><input type="radio" name="trace" id="show-direct"><span>보상표 답변</span></label>
+<label class="trace-choice"><input type="radio" name="trace" id="show-hold"><span>권장 명성 보류</span></label>
+</fieldset>
+<figure class="runtime-figure">
+<svg viewBox="0 0 960 574" role="img" aria-labelledby="qa-map-title qa-map-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="qa-map-title">공식 데이터 조회와 일반 검색의 답변 경로</title>
+<desc id="qa-map-desc">질문을 분류한 뒤 공식 데이터에서 직접 조회하거나 일반 검색을 수행합니다. 필요한 근거가 있으면 답안을 검증하고, 요청한 근거가 없으면 생성 전에 보류할 수 있습니다.</desc>
 <defs>
-  <marker id="pipeline-runtime-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#50697d" d="M0 0 L10 5 L0 10 z"/></marker>
-  <marker id="pipeline-runtime-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#547419" d="M0 0 L10 5 L0 10 z"/></marker>
+  <pattern id="qa-map-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#dde7ef"/></pattern>
+  <marker id="qa-map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#587086" d="M0 0L10 5L0 10Z"/></marker>
+  <marker id="qa-map-selected" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#09705d" d="M0 0L10 5L0 10Z"/></marker>
 </defs>
-
-<path class="edge" d="M508 92 V108" marker-end="url(#pipeline-runtime-arrow)"/><path class="edge" d="M404 152 H164 Q156 152 156 160 V208" marker-end="url(#pipeline-runtime-arrow)"/><path class="edge" d="M508 192 V208" marker-end="url(#pipeline-runtime-arrow)"/><path class="edge" d="M508 300 V328" marker-end="url(#pipeline-runtime-arrow)"/><path class="edge" d="M632 376 H712" marker-end="url(#pipeline-runtime-arrow)"/><path class="edge" d="M508 416 V464" marker-end="url(#pipeline-runtime-arrow)"/><path class="edge" d="M824 416 V506 Q824 514 816 514 H640" marker-end="url(#pipeline-runtime-arrow)"/><path class="edge" d="M156 300 V464" marker-end="url(#pipeline-runtime-arrow)"/><path class="edge edge-accent" d="M384 514 H288" marker-end="url(#pipeline-runtime-accent)"/>
-<g><rect class="label-mask" x="202" y="119" width="166" height="20" rx="2"/><text class="edge-label" x="285" y="134" text-anchor="middle">목록·확정 가능한 정형 값</text></g><g><rect class="label-mask" x="523" y="192" width="91" height="20" rx="2"/><text class="edge-label" x="568" y="207" text-anchor="middle">일반 질문</text></g><g><rect class="label-mask" x="642" y="346" width="68" height="20" rx="2"/><text class="edge-label" x="676" y="361" text-anchor="middle">답안 작성</text></g><g><rect class="label-mask" x="521" y="433" width="128" height="20" rx="2"/><text class="edge-label" x="585" y="448" text-anchor="middle">서버가 직접 구성</text></g>
-<g><rect class="node" x="384" y="32" width="248" height="60" rx="24"/><text class="svg-title" x="508" y="70" text-anchor="middle">사용자 질문</text></g><g><rect class="node" x="32" y="216" width="248" height="84" rx="8"/><text class="svg-title" x="156" y="254" text-anchor="middle">공식 데이터 조회</text><text class="svg-sub" x="156" y="281" text-anchor="middle">목록·기간·확정된 표 셀</text></g><g><rect class="node" x="384" y="216" width="248" height="84" rx="8"/><text class="svg-title" x="508" y="254" text-anchor="middle">검색·재순위화</text><text class="svg-sub" x="508" y="281" text-anchor="middle">BM25·BGE-M3 → BGE reranker</text></g><g><rect class="node" x="384" y="336" width="248" height="80" rx="8"/><text class="svg-title" x="508" y="372" text-anchor="middle">공식 근거 선별</text><text class="svg-sub" x="508" y="399" text-anchor="middle">문장·표 행·조건</text></g><g><rect class="node" x="720" y="336" width="208" height="80" rx="8"/><text class="svg-title" x="824" y="372" text-anchor="middle">Qwen3-8B 답안</text><text class="svg-sub" x="824" y="399" text-anchor="middle">주장과 근거 ID</text></g><g><rect class="node" x="384" y="472" width="248" height="80" rx="8"/><text class="svg-title" x="508" y="508" text-anchor="middle">주장·인용 검증</text><text class="svg-sub" x="508" y="535" text-anchor="middle">대상·조건·값과 원문 위치</text></g><g><rect class="active-node" x="32" y="472" width="248" height="80" rx="8"/><text class="svg-title" x="156" y="508" text-anchor="middle">답변 또는 보류</text><text class="svg-sub" x="156" y="535" text-anchor="middle">확인한 범위와 공식 인용</text></g>
-<polygon class="node" points="508,112 612,152 508,192 404,152"/><text x="508" y="159" class="svg-title" text-anchor="middle">질문 유형</text>
-</svg></div>
-<figcaption>근거가 확인된 범위만 표시합니다. 입장 수치를 확인했어도 권장 수치의 근거가 없으면 해당 질문은 보류합니다.</figcaption>
+<rect width="960" height="574" fill="#f9fcff"/>
+<rect width="960" height="574" fill="url(#qa-map-dots)"/>
+<rect class="lane lane-direct" x="28" y="215" width="264" height="221" rx="12"/>
+<rect class="lane lane-search" x="316" y="215" width="616" height="226" rx="12"/>
+<path class="flow" d="M480 77 V101"/><path class="flow" data-route="direct" d="M395 132 H240 Q232 132 232 140 V247"/><path class="flow" data-route="hold" d="M480 161 V174 Q480 182 472 182 H466 Q458 182 458 190 V247"/><path class="flow" data-route="hold" d="M500 292 H519"/><path class="flow" d="M704 292 H723"/><path class="flow" d="M824 332 V355"/><path class="flow" data-route="direct" d="M161 332 V413 Q161 421 169 421 H329 Q337 421 337 429 V467"/><path class="flow" data-route="hold" d="M615 332 V412 Q615 420 607 420 H516 Q508 420 508 428 V467"/><path class="flow" d="M824 426 V438 Q824 446 816 446 H676 Q668 446 668 454 V467"/>
+<text class="branch-label" x="42" y="240">공식 데이터 조회</text>
+<text class="branch-label" x="332" y="240">검색 기반 답변</text>
+<text class="edge-label" x="215" y="116">목록·확정된 표 값</text>
+<text class="edge-label" x="490" y="189">일반 질문</text>
+<g class="route-note" data-route="hold"><rect x="500" y="388" width="108" height="22" rx="4"/><text x="554" y="404" text-anchor="middle">요청 근거 부족</text></g>
+<g class="module input"><rect x="394" y="28" width="172" height="49" rx="22"/><text class="node-title center" x="480" y="59">사용자 질문</text></g>
+<g class="module decision"><polygon points="480,104 565,132 480,161 395,132"/><text class="node-title center" x="480" y="139">질문 분류</text></g>
+<g class="module " data-route="direct"><rect x="49" y="255" width="223" height="77" rx="8"/><text class="node-title" x="65" y="285">공식 값·출처 확인</text><text class="node-sub" x="65" y="308">메타데이터·검증된 표 셀</text></g>
+<g class="module " data-route="hold"><rect x="334" y="255" width="166" height="77" rx="8"/><text class="node-title" x="350" y="285">검색·재순위화</text><text class="node-sub" x="350" y="308">BM25·BGE-M3</text></g>
+<g class="module " data-route="hold"><rect x="527" y="255" width="177" height="77" rx="8"/><text class="node-title" x="543" y="285">공식 근거 선별</text><text class="node-sub" x="543" y="308">문장·표 행·조건</text></g>
+<g class="module "><rect x="731" y="255" width="186" height="77" rx="8"/><text class="node-title" x="747" y="285">답안 작성</text><text class="node-sub" x="747" y="308">서버 또는 Qwen3-8B</text></g>
+<g class="module "><rect x="731" y="363" width="186" height="63" rx="8"/><text class="node-title" x="747" y="393">주장·인용 검증</text><text class="node-sub" x="747" y="416">대상·수치·원문 위치</text></g>
+<rect class="result" x="245" y="475" width="465" height="72" rx="9"/>
+<g class="result-option confirmed" data-route="direct"><rect x="255" y="486" width="218" height="50" rx="6"/><text class="node-title center" x="364" y="518">답변 · 공식 인용</text></g>
+<g class="result-option held" data-route="hold"><rect x="482" y="486" width="218" height="50" rx="6"/><text class="node-title center" x="591" y="518">보류 · 확인 질문</text></g>
+</svg>
+<div class="mobile-map">
+<div class="mobile-step">사용자 질문 → 질문 분류</div>
+<article class="mobile-lane direct" data-route="direct"><h3>공식 데이터 조회</h3><p>목록과 확정된 표 값 → 공식 값과 출처 확인 → 답변과 인용</p></article>
+<article class="mobile-lane search" data-route="hold"><h3>검색 기반 답변</h3><p>BM25·BGE-M3 검색 → 관련 문장·표 행 선별</p><p>근거가 있으면 답안 작성 → 주장·인용 검증</p><p>요청 근거가 부족하면 답안을 만들기 전에 보류할 수 있습니다.</p></article>
+<div class="mobile-result"><span data-route="direct">답변 · 공식 인용</span><span data-route="hold">보류 · 확인 질문</span></div>
+</div>
+<figcaption class="trace-summary">
+<p class="trace-all">보상표의 확인된 값은 원문에서 인용합니다. 요청한 근거가 부족하면 답변을 보류할 수 있습니다.</p>
+<p class="trace-direct"><strong>보상표 답변</strong> · 태초 계시의 서 2,500개와 계정당 1회를 같은 공식 구매 정보 셀에서 인용했습니다.</p>
+<p class="trace-hold"><strong>권장 명성 보류</strong> · 가이드를 조회했지만 미카엘라의 권장 명성 근거를 확인하지 못해 생성 전에 보류했습니다.</p>
+</figcaption>
 </figure>
-<div class="compact">
-<div class="mobile-input"><h3>사용자 질문 → 질문 유형 분류</h3></div>
-<div class="mobile-paths">
-<article class="mobile-path"><h3>목록·확정 가능한 정형 값</h3><p>공식 데이터에서 목록, 기간, 확인 가능한 표 값을 읽습니다.</p></article>
-<article class="mobile-path"><h3>일반 질문</h3>
-<ol><li><p>BM25·BGE-M3 검색 → BGE 재순위화</p></li>
-<li><p>공식 문장과 표 행을 근거로 선택</p></li>
-<li><p>서버에서 답변을 구성하거나 Qwen3-8B에 답안 요청</p></li>
-<li><p>대상·조건·값과 인용의 원문 위치 검증</p></li></ol></article>
-</div>
-<div class="mobile-output"><h3>답변 또는 보류</h3><p>공식 인용과 확인한 범위를 표시합니다. 근거가 부족한 요청은 보류합니다.</p></div>
-</div>
 </section>
 </main>
 </body>

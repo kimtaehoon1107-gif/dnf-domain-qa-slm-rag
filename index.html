@@ -169,6 +169,12 @@
     .pipeline-frame { display: block; width: 100%; height: 1700px; border: 0; background: var(--white); }
     .pipeline-standalone { display: inline-block; margin: 14px 0 17px; color: var(--brand-deep-blue); font-weight: 750; text-underline-offset: 3px; }
 
+    .metric-context { display: block; color: var(--muted); font-size: .75rem; }
+    .vram-meter { display: block; width: min(100%, 138px); height: .65rem; margin-top: 4px; }
+    .vram-meter::-webkit-meter-bar { background: #e4edf3; border: 0; border-radius: 4px; }
+    .vram-meter::-webkit-meter-optimum-value { background: #246687; border-radius: 4px; }
+    .vram-meter::-moz-meter-bar { background: #246687; border-radius: 4px; }
+
     .table-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
     .table-card-head { display: flex; justify-content: space-between; gap: 20px; padding: 20px 23px; border-bottom: 1px solid var(--line); }
     .table-card-head strong { font-size: 0.92rem; }
@@ -319,12 +325,12 @@
         <figure class="demo-media">
           <video id="demoVideo" controls playsinline preload="metadata" width="1320" height="900"
             poster="docs/assets/dnf-rag-demo-20261214-poster.webp" aria-labelledby="demo-heading">
-            <source src="docs/assets/dnf-rag-demo-20261214.mp4" type="video/mp4">
+            <source src="docs/assets/dnf-rag-demo-20261214.mp4?v=flow" type="video/mp4">
             <track kind="captions" src="docs/assets/dnf-rag-demo-20261214.ko.vtt" srclang="ko" label="한국어">
-            <a href="docs/assets/dnf-rag-demo-20261214.mp4">MP4로 보기</a>
+            <a href="docs/assets/dnf-rag-demo-20261214.mp4?v=flow">MP4로 보기</a>
           </video>
           <figcaption class="demo-links">
-            <a href="docs/assets/dnf-rag-demo-20261214.mp4">68초 영상 파일</a>
+            <a href="docs/assets/dnf-rag-demo-20261214.mp4?v=flow">68초 영상 파일</a>
             <a href="https://df.nexon.com/POP/common/event/event_reward_item.php?id=843">영상 속 공식 보상표</a>
             <a href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/releases/tag/demo-recording-20260812">이전 10문항 녹화</a>
           </figcaption>
@@ -337,7 +343,7 @@
       <div class="shell" id="data">
         <div class="section-head">
           <h2 class="section-title" id="architecture-heading">전체 파이프라인</h2>
-          <p class="section-description">공식 문서가 운영 스냅샷이 되는 흐름과 질문이 답변·인용·보류로 이어지는 흐름을 확인할 수 있습니다.</p>
+          <p class="section-description">문서가 운영 스냅샷이 되는 과정과 질문에 답하는 과정을 나눠 봅니다. 보상표 답변이나 권장 명성 보류를 선택하면 데모에서 실제로 거친 경로가 강조됩니다.</p>
           <a class="pipeline-standalone" href="docs/pipeline.html">파이프라인 크게 보기</a>
         </div>
         <iframe class="pipeline-frame" id="pipelineFrame" src="docs/pipeline.html#embed"
@@ -360,7 +366,11 @@
               <tr><td>적절한 보류</td><td>1/1</td><td>1/1</td></tr>
               <tr><td>노출 오답</td><td>0</td><td>0</td></tr>
               <tr><td>예열 후 전체 응답 중앙값</td><td>9.19초</td><td>8.93초</td></tr>
-              <tr><td>모델 VRAM</td><td>5.61 GiB</td><td>2.78 GiB</td></tr>
+              <tr>
+                <td>모델 VRAM <span class="metric-context">8 GiB 기준</span></td>
+                <td>5.61 GiB <meter class="vram-meter" min="0" max="8" value="5.61" aria-label="Qwen3-8B 모델 VRAM"></meter></td>
+                <td>2.78 GiB <meter class="vram-meter" min="0" max="8" value="2.78" aria-label="Gemma 4 E4B 모델 VRAM"></meter></td>
+              </tr>
             </tbody>
           </table>
           <div class="source-line">RTX 5070 Laptop에서 신규 표 질문 7개를 한 번씩 실행했습니다. 답할 수 있는 질문이 6개, 근거 부족 질문이 1개입니다.</div>

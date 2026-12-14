@@ -14,7 +14,7 @@
 
 [<img src="docs/assets/dnf-rag-pipeline-20261214.webp" width="680" alt="질문 유형이 공식 데이터 조회와 일반 검색으로 갈라지고, 답변 또는 보류로 이어지는 흐름">](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/docs/pipeline.html)
 
-[코퍼스 갱신과 질의응답 흐름 전체 보기](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/docs/pipeline.html)
+[코퍼스 갱신과 실제 질문의 답변·보류 경로 보기](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/docs/pipeline.html)
 
 ## 평가에서 확인한 점
 
