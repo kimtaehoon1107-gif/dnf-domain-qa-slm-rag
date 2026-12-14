@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0a3255">
-  <meta name="description" content="던전앤파이터 공식 문서에서 답을 찾고, 근거 좌표까지 복원하는 로컬 QA/RAG 프로젝트 포트폴리오">
+  <meta name="description" content="던전앤파이터 공식 문서로 평가 문항을 만들고, 로컬 RAG의 문서 검색·응답·인용을 검증한 포트폴리오">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="DNF 공식 문서 QA/RAG | 기술 포트폴리오">
-  <meta property="og:description" content="공식 문서의 사실을 근거와 함께 답하고 원문 좌표까지 복원하는 로컬 QA/RAG">
+  <meta property="og:description" content="던전앤파이터 AI 응답을 공식 근거로 평가한 QA/RAG 프로젝트">
   <meta property="og:url" content="https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/">
   <meta property="og:image" content="https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/docs/assets/dnf_product_rag_social_20260811.png">
   <meta property="og:image:width" content="1731">
@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="DNF Document QA/RAG evidence-grounded local evaluation-driven">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DNF 공식 문서 QA/RAG | 기술 포트폴리오">
-  <meta name="twitter:description" content="공식 문서의 사실을 근거와 함께 답하고 원문 좌표까지 복원하는 로컬 QA/RAG">
+  <meta name="twitter:description" content="던전앤파이터 AI 응답을 공식 근거로 평가한 QA/RAG 프로젝트">
   <meta name="twitter:image" content="https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/docs/assets/dnf_product_rag_social_20260811.png">
   <title>DNF 공식 문서 QA/RAG | 기술 포트폴리오</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -37,7 +37,6 @@
       --danger: #bb2d3b;
       --max: 1160px;
       --radius: 22px;
-      --shadow: 0 22px 60px rgba(10, 50, 85, 0.12);
     }
 
     * { box-sizing: border-box; }
@@ -105,54 +104,48 @@
       cursor: pointer;
     }
 
-    .hero { position: relative; overflow: hidden; padding: 104px 0 76px; }
+    .hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(46px, 6vw, 80px) 0 58px; }
     .hero::before {
       content: "";
       position: absolute;
+      z-index: -1;
       width: 480px;
       height: 480px;
-      right: -190px;
-      top: -230px;
-      border: 90px solid rgba(10, 160, 210, 0.06);
+      right: -210px;
+      top: -290px;
+      border: 80px solid rgba(10, 160, 210, 0.06);
       border-radius: 50%;
       pointer-events: none;
     }
-    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 68px; align-items: center; }
-    .hero h1 { margin: 0; max-width: 720px; font-size: clamp(2.55rem, 5vw, 4.75rem); line-height: 1.08; letter-spacing: -0.055em; }
-    .hero h1 em { position: relative; color: inherit; font-style: normal; white-space: nowrap; }
-    .hero h1 em::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      left: -0.04em;
-      right: -0.03em;
-      bottom: 0.06em;
-      height: 0.25em;
-      background: var(--brand-green);
-      transform: skewX(-12deg);
-      opacity: 0.9;
-    }
-    .hero-description { max-width: 660px; margin: 26px 0 0; color: var(--muted); font-size: 1.06rem; }
+    .hero h1 { margin: 0; max-width: 1100px; font-size: clamp(2.3rem, 4.5vw, 3.75rem); line-height: 1.12; letter-spacing: -0.055em; text-wrap: balance; }
+    .hero h1 span { color: var(--brand-deep-blue); }
+    .hero-description { max-width: 720px; margin: 16px 0 0; color: var(--muted); font-size: 1.02rem; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
     .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 1px solid var(--line); border-radius: 999px; font-weight: 750; text-decoration: none; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
     .button:hover { transform: translateY(-2px); border-color: var(--brand-sky); }
     .button-primary { border-color: var(--brand-deep-blue); color: var(--white); background: var(--brand-deep-blue); }
     .button-primary:hover { border-color: var(--brand-deep-blue); background: #061f35; }
-    .hero-note { margin: 18px 0 0; color: #76808a; font-size: 0.78rem; }
 
-    .answer-card { position: relative; overflow: hidden; padding: 26px; border: 1px solid #d9e1e7; border-radius: 26px; background: var(--white); box-shadow: var(--shadow); }
-    .answer-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; border-radius: 26px 0 0 26px; background: linear-gradient(var(--brand-sky), var(--brand-green)); }
-    .window-bar { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-    .window-title { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; }
-    .status-pill { padding: 4px 9px; border-radius: 999px; background: #edf7e0; color: #35581f; font-size: 0.68rem; font-weight: 800; }
-    .question-box { margin-top: 18px; padding: 15px 17px; border-radius: 15px; background: var(--soft); font-size: 0.9rem; font-weight: 700; }
-    .evidence-list { display: grid; gap: 9px; margin-top: 15px; }
-    .evidence { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; font-size: 0.79rem; color: var(--muted); }
-    .evidence strong { display: flex; align-items: center; justify-content: center; height: 28px; border-radius: 8px; background: #e8f7fb; color: var(--brand-deep-blue); font-size: 0.7rem; }
-    .answer-result { margin-top: 18px; padding-top: 17px; border-top: 1px solid var(--line); }
-    .answer-result > span { color: var(--success); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; }
-    .answer-result p { margin: 8px 0 0; font-size: 0.88rem; }
-    .citation { margin-top: 13px; color: #76808a; font-size: 0.7rem; }
+    .evaluation-case { margin-top: 28px; border: 1px solid #cbd9e1; border-radius: 16px; background: var(--white); overflow: hidden; }
+    .evaluation-case-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 14px 21px; background: var(--brand-deep-blue); color: var(--white); }
+    .evaluation-case-header h2 { margin: 0; font-size: clamp(1rem, 2vw, 1.23rem); }
+    .evaluation-case-header time { color: #e2edf5; font-size: .78rem; }
+    .evaluation-steps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.09fr) minmax(0, 1.12fr) minmax(0, 1fr); margin: 0; padding: 0; list-style: none; background: #d9e2e8; gap: 1px; }
+    .evaluation-step { min-width: 0; padding: 17px 19px 18px; background: #f9fbfc; border-top: 3px solid #c9dce9; }
+    .evaluation-step h3 { margin: 0 0 11px; font-size: .94rem; color: var(--brand-deep-blue); }
+    .step-number { margin-right: 7px; font-size: .75rem; font-variant-numeric: tabular-nums; color: #4d6477; }
+    .evaluation-step p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.56; }
+    .evaluation-step .case-question { color: var(--ink); font-weight: 700; }
+    .evaluation-rubric { display: grid; gap: 5px; margin: 0; font-size: .83rem; line-height: 1.5; }
+    .evaluation-rubric > div { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 7px; }
+    .evaluation-rubric dt { font-weight: 750; color: var(--brand-deep-blue); }
+    .evaluation-rubric dd { margin: 0; color: var(--muted); }
+    .evaluation-error { background: #fcf6ef; border-top-color: #d4a576; }
+    .evaluation-pass { background: #ecf7f1; border-top-color: #69a58d; }
+    .case-value { display: block; margin-bottom: 6px; color: #834600; font-size: clamp(1.38rem, 2.4vw, 1.94rem); line-height: 1.12; font-weight: 800; letter-spacing: -.03em; }
+    .evaluation-pass .case-value { color: #075f43; }
+    .evaluation-case-footer { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 12px 21px; border-top: 1px solid #d9e2e8; }
+    .evaluation-case-footer a { color: var(--brand-deep-blue); font-size: .84rem; font-weight: 750; text-underline-offset: 3px; }
 
     .section { padding: 78px 0; }
     .section-soft { background: var(--soft); }
@@ -242,8 +235,8 @@
     .footer-links a { color: var(--white); font-size: 0.78rem; text-decoration: none; }
 
     @media (max-width: 960px) {
-      .hero-grid, .reproduce { grid-template-columns: 1fr; }
-      .hero-grid { gap: 50px; }
+      .reproduce { grid-template-columns: 1fr; }
+      .evaluation-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .failure-card { grid-template-columns: 1fr 1fr; }
       .failure-card > h3 { grid-column: 1 / -1; }
     }
@@ -256,10 +249,9 @@
       .nav-links.open { display: grid; gap: 4px; }
       .nav-links a { padding: 11px 8px; }
       .nav-links .nav-cta { margin-top: 5px; text-align: center; }
-      .hero { padding: 76px 0 58px; }
-      .hero h1 { font-size: clamp(2.2rem, 11vw, 3.5rem); }
+      .hero { padding: 42px 0 52px; }
+      .hero h1 { font-size: clamp(2.1rem, 8.9vw, 3.5rem); }
       .hero-description { font-size: 0.97rem; }
-      .answer-card { padding: 21px; }
       .section { padding: 72px 0; }
       .score-grid, .model-summary, .qa-delta { grid-template-columns: 1fr; }
       .qa-after { border-top: 1px solid var(--line); border-left: 0; }
@@ -267,6 +259,17 @@
       .failure-card > h3 { grid-column: auto; }
       .footer-grid { flex-direction: column; }
       .footer-links { justify-content: flex-start; }
+    }
+
+    @media (max-width: 600px) {
+      .evaluation-steps { grid-template-columns: 1fr; }
+      .hero { padding-top: 34px; }
+      .hero h1 span { display: block; }
+      .evaluation-case { margin-top: 22px; }
+      .evaluation-step { padding: 11px 15px; border-top-width: 2px; }
+      .evaluation-case-header, .evaluation-case-footer { padding-inline: 16px; }
+      .hero .hero-actions { gap: 8px; margin-top: 22px; }
+      .hero .button { min-height: 44px; padding-inline: 14px; font-size: .85rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -280,12 +283,12 @@
       .skip-link, .menu-button, .copy-button, .nav-links { display: none !important; }
       .site-header { position: static !important; backdrop-filter: none !important; }
       html { scroll-behavior: auto; }
-      .hero-grid, .reproduce { grid-template-columns: 1fr !important; gap: 24px !important; }
+      .reproduce { grid-template-columns: 1fr !important; gap: 24px !important; }
+      .evaluation-steps { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
       .failure-card { grid-template-columns: 1fr !important; }
       .section { padding: 26px 0 !important; }
       .hero { padding: 0 0 26px !important; }
-        break-inside: avoid;
-      }
+      .evaluation-case { break-inside: avoid; }
       h1, h2, h3, .section-head { break-after: avoid; }
       .code-card { overflow-x: visible; white-space: pre-wrap; }
       .code-card code { white-space: pre-wrap; word-break: break-all; }
@@ -316,33 +319,48 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="shell hero-grid">
-        <div>
-          <h1>공식 문서의 사실을<br><em>근거와 함께</em> 답합니다.</h1>
-          <p class="hero-description">던전앤파이터 공식 문서에서 답을 찾고, 인용한 표 행과 본문을 함께 보여주는 로컬 RAG입니다. 입장 조건과 보상 수량을 구분하고, 요청한 근거가 부족하면 답변을 보류합니다.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#demo">최신 데모 보기</a>
-            <a class="button" href="#model-selection">모델 선택 근거</a>
-          </div>
-          <p class="hero-note">개인 기술 포트폴리오 · 넥슨 및 네오플의 공식 서비스가 아닙니다.</p>
+    <section class="hero" id="top" aria-labelledby="portfolio-title">
+      <div class="shell">
+        <h1 id="portfolio-title">던파 AI 답변을 <span>공식 문서로 검증했습니다</span></h1>
+        <p class="hero-description">던전앤파이터 공식 문서로 질문과 기준 답안을 만들고, 로컬 RAG가 찾은 문서·답변·인용을 각각 평가했습니다.</p>
+        <article class="evaluation-case" id="featured-evaluation" aria-labelledby="featured-evaluation-title">
+          <header class="evaluation-case-header">
+            <h2 id="featured-evaluation-title">평가 사례 · 광휘의 순례 입장 재료</h2>
+            <time datetime="2026-12-14">2026-12-14 로컬 재실행</time>
+          </header>
+          <ol class="evaluation-steps" role="list">
+            <li class="evaluation-step">
+              <h3><span class="step-number" aria-hidden="true">01</span>문항 작성</h3>
+              <p class="case-question">“광휘의 순례에 한 번 입장할 때 필요한 닳아버린 순례의 증표는 몇 개야?”</p>
+            </li>
+            <li class="evaluation-step">
+              <h3><span class="step-number" aria-hidden="true">02</span>판정 기준</h3>
+              <dl class="evaluation-rubric">
+                <div><dt>문서</dt><dd>순례 던전 공식 가이드</dd></div>
+                <div><dt>답변</dt><dd>입장 재료인 증표 <strong>1개</strong></dd></div>
+                <div><dt>인용</dt><dd>‘입장 재료’ 행과 ‘광휘의 순례’ 열이 만나는 칸</dd></div>
+              </dl>
+            </li>
+            <li class="evaluation-step evaluation-error">
+              <h3><span class="step-number" aria-hidden="true">03</span>실제 오답</h3>
+              <strong class="case-value">4개·5개</strong>
+              <p>Gemma는 답례품을 얻는 데 필요한 수량으로 답했습니다. 인용한 값은 답례품 개봉 시 <strong>획득량</strong>이었고, 입장 표 행은 모델 근거에서 빠졌습니다.</p>
+            </li>
+            <li class="evaluation-step evaluation-pass">
+              <h3><span class="step-number" aria-hidden="true">04</span>수정 후 재검증</h3>
+              <strong class="case-value">두 모델 모두 1개</strong>
+              <p>입장 표 행을 보존하고 던전 열을 확인하도록 수정했습니다. 같은 질문에서 Qwen3-8B와 Gemma 4 E4B가 공식 표 행을 인용했습니다.</p>
+            </li>
+          </ol>
+          <footer class="evaluation-case-footer">
+            <a href="#table-qa">수정 전후와 실제 인용 보기</a>
+            <a href="https://df.nexon.com/guide?no=1489">공식 가이드 원문</a>
+          </footer>
+        </article>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#evaluation">평가 기록 보기</a>
+          <a class="button" href="#demo">68초 UI 데모 보기</a>
         </div>
-
-        <aside class="answer-card" aria-label="아라드 탐험 보상표 실제 답변 예시">
-          <div class="window-bar">
-            <span class="window-title">아라드 탐험 보상표</span>
-            <span class="status-pill">공식 근거 확인</span>
-          </div>
-          <div class="question-box">“아라드 탐험 이벤트에서 태초 계시의 서 가격과 구매 제한 알려줘.”</div>
-          <div class="evidence-list">
-            <div class="evidence"><strong>E1</strong><span>구매 정보 · 2,500개 · 계정당 1회</span></div>
-          </div>
-          <div class="answer-result">
-            <span>공식 표 인용 답변</span>
-            <p>태초 계시의 서 · 2,500개 · 계정당 1회</p>
-          </div>
-          <div class="citation"><a href="https://df.nexon.com/POP/common/event/event_reward_item.php?id=843">공식 이벤트 보상표</a> · 2026-12-14 로컬 실행</div>
-        </aside>
       </div>
     </section>
 
@@ -449,7 +467,7 @@
               <p>생성에 전달된 상점 표에는 답례품에서 <strong>획득하는</strong> 증표 4개와 5개가 있었습니다.</p>
               <dl class="qa-outcomes">
                 <div><dt>Qwen3-8B</dt><dd>4개를 생성한 뒤 최종 보류</dd></div>
-                <div><dt>Gemma 4 E4B</dt><dd>4개·5개를 입장 수량으로 노출</dd></div>
+                <div><dt>Gemma 4 E4B</dt><dd>답례품을 얻는 데 증표 4개·5개가 필요하다고 응답</dd></div>
               </dl>
             </div>
             <div class="qa-state qa-after">

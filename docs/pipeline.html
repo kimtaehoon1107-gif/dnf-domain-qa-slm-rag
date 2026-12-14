@@ -69,6 +69,8 @@ section + section{margin-top:25px}
 .runtime:has(#show-hold:checked) .module[data-route="hold"] rect,
 .runtime:has(#show-hold:checked) .result-option[data-route="hold"] rect{stroke:var(--accent);stroke-width:2.7}
 .mobile-map{display:none}
+/* Keep the embed fragment from scrolling the parent page. */
+#embed{display:none}
 body:has(#embed:target) .page-head{display:none}
 body:has(#embed:target) main{padding:2px 0 4px}
 @media(max-width:840px){
