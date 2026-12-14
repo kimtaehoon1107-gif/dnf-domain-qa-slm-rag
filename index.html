@@ -169,26 +169,55 @@
     .pipeline-frame { display: block; width: 100%; height: 1700px; border: 0; background: var(--white); }
     .pipeline-standalone { display: inline-block; margin: 14px 0 17px; color: var(--brand-deep-blue); font-weight: 750; text-underline-offset: 3px; }
 
-    .metric-context { display: block; color: var(--muted); font-size: .75rem; }
-    .vram-meter { display: block; width: min(100%, 138px); height: .65rem; margin-top: 4px; }
-    .vram-meter::-webkit-meter-bar { background: #e4edf3; border: 0; border-radius: 4px; }
-    .vram-meter::-webkit-meter-optimum-value { background: #246687; border-radius: 4px; }
-    .vram-meter::-moz-meter-bar { background: #246687; border-radius: 4px; }
-
-    .table-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
-    .table-card-head { display: flex; justify-content: space-between; gap: 20px; padding: 20px 23px; border-bottom: 1px solid var(--line); }
-    .table-card-head strong { font-size: 0.92rem; }
-    .table-card-head span { color: var(--success); font-size: 0.72rem; font-weight: 800; }
-    .comparison-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    .comparison-table th, .comparison-table td { padding: 15px 18px; text-align: left; border-bottom: 1px solid var(--line); }
-    .comparison-table th { color: var(--muted); background: #fbfcfc; font-size: 0.73rem; }
-    .comparison-table tr:last-child td { border-bottom: 0; }
-    .comparison-table td:not(:first-child) { font-variant-numeric: tabular-nums; font-weight: 750; }
-    .source-line { padding: 16px 22px; border-top: 1px solid var(--line); color: var(--muted); background: var(--soft); font-size: 0.73rem; }
-
-    .model-decision { margin: 22px 0 0; color: var(--muted); max-width: 82ch; }
-    .model-decision strong { color: var(--brand-deep-blue); }
-    .model-decision + .hero-actions { margin-top: 19px; }
+    .score-grid, .model-summary, .qa-delta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .score-panel, .model-cost, .qa-case {
+      margin: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--white);
+    }
+    .score-panel, .model-cost { padding: clamp(16px, 2.4vw, 26px); }
+    .score-panel-live { border-color: #9ebfbc; }
+    .score-panel h3, .model-cost h3, .qa-case h3 { margin: 0; color: var(--brand-deep-blue); font-size: 1.13rem; }
+    .score-panel figcaption p, .model-cost p { margin: 5px 0 0; color: var(--muted); font-size: .8rem; }
+    .score-list { display: grid; gap: 12px; margin-top: 19px; }
+    .score-row { display: grid; grid-template-columns: 6.8rem minmax(0, 1fr) 3.25rem; align-items: center; gap: 8px; font-size: .82rem; }
+    .score-row strong { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .score-name { font-weight: 700; }
+    .score-meter { display: block; width: 100%; height: 14px; color: #246687; }
+    .score-meter::-webkit-meter-bar { background: #e5edf2; border: 0; border-radius: 4px; }
+    .score-meter::-webkit-meter-optimum-value { background: #246687; border-radius: 4px; }
+    .score-meter::-moz-meter-bar { background: #246687; border-radius: 4px; }
+    .score-meter-chosen::-webkit-meter-optimum-value { background: #087a55; }
+    .score-meter-chosen::-moz-meter-bar { background: #087a55; }
+    .model-summary { margin-top: 16px; }
+    .model-decision { padding: clamp(18px, 2.7vw, 28px); border-radius: 16px; background: var(--brand-deep-blue); color: #e2edf5; }
+    .model-decision h3 { margin: 0; color: var(--white); font-size: clamp(1.2rem, 2.5vw, 1.65rem); letter-spacing: -.02em; }
+    .model-decision p { margin: 9px 0 0; font-size: .91rem; }
+    .model-decision a { text-underline-offset: 3px; }
+    .model-cost .score-row { grid-template-columns: 6.8rem minmax(0, 1fr) 4.1rem; }
+    .measurement-note { margin: 13px 0 0; color: var(--muted); font-size: .8rem; }
+    .qa-case { overflow: hidden; }
+    .qa-case figcaption { padding: clamp(16px, 2.7vw, 25px); border-bottom: 1px solid var(--line); }
+    .qa-case figcaption p { margin: 5px 0 0; color: var(--muted); font-size: .88rem; }
+    .qa-delta { gap: 0; }
+    .qa-state { min-width: 0; padding: clamp(16px, 2.7vw, 25px); }
+    .qa-before { background: #fcf8f5; }
+    .qa-after { border-left: 1px solid var(--line); background: #eff8f4; }
+    .qa-state h4 { margin: 0; font-size: .81rem; }
+    .qa-before h4 { color: #854500; }
+    .qa-after h4 { color: #076244; }
+    .qa-state h5 { margin: 4px 0 11px; font-size: clamp(1.15rem, 2.5vw, 1.55rem); line-height: 1.28; letter-spacing: -.02em; }
+    .qa-state p { margin: 0 0 10px; color: var(--muted); font-size: .86rem; }
+    .qa-outcomes { margin: 12px 0 0; }
+    .qa-outcomes > div { display: grid; grid-template-columns: minmax(6.9rem, .7fr) 1fr; gap: 9px; padding: 8px 0; border-top: 1px solid #e8ded5; font-size: .83rem; }
+    .qa-outcomes dt { font-weight: 700; }
+    .qa-outcomes dd { margin: 0; }
+    .qa-evidence { width: 100%; margin: 12px 0 7px; border-collapse: collapse; background: var(--white); font-size: .77rem; }
+    .qa-evidence th, .qa-evidence td { padding: 7px 9px; text-align: left; vertical-align: top; border: 1px solid #cadfd5; }
+    .qa-evidence thead { color: var(--muted); background: #f5faf8; }
+    .qa-evidence .qa-highlight { color: #075c40; background: #e4f3eb; }
+    .qa-source { color: var(--brand-deep-blue); font-size: .8rem; font-weight: 740; text-underline-offset: 3px; }
+    .qa-secondary { margin-top: 15px; padding: 15px 19px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); }
+    .qa-secondary h3 { margin: 0 0 4px; font-size: 1rem; }
+    .qa-secondary p { margin: 0; font-size: .86rem; color: var(--muted); }
 
     .failure-grid { display: grid; gap: 15px; }
     .failure-card { display: grid; grid-template-columns: 0.62fr 1fr 1fr; gap: 24px; padding: 24px 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
@@ -232,7 +261,8 @@
       .hero-description { font-size: 0.97rem; }
       .answer-card { padding: 21px; }
       .section { padding: 72px 0; }
-      .comparison-table th, .comparison-table td { padding: 12px 10px; font-size: 0.76rem; }
+      .score-grid, .model-summary, .qa-delta { grid-template-columns: 1fr; }
+      .qa-after { border-top: 1px solid var(--line); border-left: 0; }
       .failure-card { grid-template-columns: 1fr; }
       .failure-card > h3 { grid-column: auto; }
       .footer-grid { flex-direction: column; }
@@ -279,7 +309,7 @@
         <a href="#demo">데모</a>
         <a href="#architecture">파이프라인</a>
         <a href="#model-selection">모델 선택</a>
-        <a href="#failures">실패 분석</a>
+        <a href="#table-qa">표 QA 전후</a>
         <a class="nav-cta" href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/tree/main" target="_blank" rel="noreferrer">GitHub</a>
       </nav>
     </div>
@@ -355,30 +385,90 @@
       <div class="shell" id="decisions">
         <div class="section-head">
           <h2 class="section-title">왜 Qwen3-8B를 유지했나</h2>
-          <p class="section-description">9개 모델을 후보로 두고 7개를 같은 GPU 조건에서 실행했습니다. 그중 Qwen3-8B와 Gemma 4 E4B는 실제 검색부터 인용까지 다시 비교했습니다. 두 모델의 근거와 프롬프트를 문항별로 고정했습니다.</p>
+          <p class="section-description">9개 후보 중 7개가 공통 GPU 환경에서 실행을 마쳤습니다. 두 후보의 인용 포함 정답을 고정 표 근거와 실제 검색에서 각각 비교했습니다.</p>
         </div>
-        <div class="table-card">
-          <div class="table-card-head"><strong>2026-12-14 로컬 개발 비교</strong><span>8,192 토큰 문맥</span></div>
-          <table class="comparison-table" aria-label="두 로컬 생성 모델의 표 질문 실측 비교">
-            <thead><tr><th scope="col">지표</th><th scope="col">Qwen3-8B</th><th scope="col">Gemma 4 E4B</th></tr></thead>
-            <tbody>
-              <tr><td>정답과 공식 인용 일치</td><td>6/6</td><td>5/6</td></tr>
-              <tr><td>적절한 보류</td><td>1/1</td><td>1/1</td></tr>
-              <tr><td>노출 오답</td><td>0</td><td>0</td></tr>
-              <tr><td>예열 후 전체 응답 중앙값</td><td>9.19초</td><td>8.93초</td></tr>
-              <tr>
-                <td>모델 VRAM <span class="metric-context">8 GiB 기준</span></td>
-                <td>5.61 GiB <meter class="vram-meter" min="0" max="8" value="5.61" aria-label="Qwen3-8B 모델 VRAM"></meter></td>
-                <td>2.78 GiB <meter class="vram-meter" min="0" max="8" value="2.78" aria-label="Gemma 4 E4B 모델 VRAM"></meter></td>
-              </tr>
-            </tbody>
-          </table>
-          <div class="source-line">RTX 5070 Laptop에서 신규 표 질문 7개를 한 번씩 실행했습니다. 답할 수 있는 질문이 6개, 근거 부족 질문이 1개입니다.</div>
+        <div class="score-grid">
+          <figure class="score-panel">
+            <figcaption>
+              <h3>고정 표 근거</h3>
+              <p>4,096 토큰 · 검색 단계 제외 · 답할 수 있는 8문항</p>
+            </figcaption>
+            <div class="score-list">
+              <div class="score-row"><span class="score-name">Qwen3-8B</span><meter class="score-meter" min="0" max="8" value="4" aria-label="고정 표 근거에서 Qwen3-8B의 인용 포함 정답"></meter><strong>4/8</strong></div>
+              <div class="score-row"><span class="score-name">Gemma 4 E4B</span><meter class="score-meter" min="0" max="8" value="5" aria-label="고정 표 근거에서 Gemma 4 E4B의 인용 포함 정답"></meter><strong>5/8</strong></div>
+            </div>
+          </figure>
+          <figure class="score-panel score-panel-live">
+            <figcaption>
+              <h3>실제 검색부터 인용까지</h3>
+              <p>8,192 토큰 · 서로 같은 근거와 프롬프트 · 답할 수 있는 6문항</p>
+            </figcaption>
+            <div class="score-list">
+              <div class="score-row"><span class="score-name">Qwen3-8B</span><meter class="score-meter score-meter-chosen" min="0" max="6" value="6" aria-label="실제 검색에서 Qwen3-8B의 인용 포함 정답"></meter><strong>6/6</strong></div>
+              <div class="score-row"><span class="score-name">Gemma 4 E4B</span><meter class="score-meter" min="0" max="6" value="5" aria-label="실제 검색에서 Gemma 4 E4B의 인용 포함 정답"></meter><strong>5/6</strong></div>
+            </div>
+          </figure>
         </div>
-        <p class="model-decision"><strong>운영은 Qwen3-8B를 유지했습니다.</strong> 인용이 정확한 답변이 한 건 더 많았습니다. Gemma는 모델 VRAM을 약 절반으로 줄여 경량 후보로 남겼습니다.</p>
+        <div class="model-summary">
+          <div class="model-decision">
+            <h3>운영 모델은 Qwen3-8B 유지</h3>
+            <p>실제 검색에서 정확한 인용을 붙여 한 문항을 더 답했습니다. 두 모델 모두 근거 부족 질문 1건을 보류했고, 노출 오답은 0건이었습니다. 차이가 난 문항은 <a href="#failures">안톤 토벌전</a>입니다.</p>
+          </div>
+          <div class="model-cost">
+            <h3>Gemma는 경량 후보</h3>
+            <p>모델 VRAM · 8 GiB 기준</p>
+            <div class="score-list">
+              <div class="score-row"><span class="score-name">Qwen3-8B</span><meter class="score-meter" min="0" max="8" value="5.61" aria-label="Qwen3-8B 모델 VRAM"></meter><strong>5.61 GiB</strong></div>
+              <div class="score-row"><span class="score-name">Gemma 4 E4B</span><meter class="score-meter" min="0" max="8" value="2.78" aria-label="Gemma 4 E4B 모델 VRAM"></meter><strong>2.78 GiB</strong></div>
+            </div>
+            <p>예열 후 응답 중앙값 · Qwen 9.19초, Gemma 8.93초</p>
+          </div>
+        </div>
+        <p class="measurement-note">RTX 5070 Laptop · 2026-12-14 개발 비교. 두 실험은 서로 다른 질문 세트를 사용했습니다. 실검색 신규 7문항은 한 번씩 측정했습니다.</p>
         <div class="hero-actions">
           <a class="button" href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/blob/main/docs/model-selection.md">실험 조건과 모델 선택 기록</a>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="table-qa">
+      <div class="shell">
+        <div class="section-head">
+          <h2 class="section-title">표 QA 수정 전후</h2>
+          <p class="section-description">같은 질문을 다시 실행해, 정답이 있는 표 행을 보존하고 요청한 칸에서 수치를 검증했을 때 무엇이 달라지는지 확인했습니다.</p>
+        </div>
+        <figure class="qa-case">
+          <figcaption>
+            <h3>광휘의 순례 입장 재료</h3>
+            <p>광휘의 순례에 들어가려면 닳아버린 순례의 증표가 몇 개 필요한가요?</p>
+          </figcaption>
+          <div class="qa-delta">
+            <div class="qa-state qa-before">
+              <h4>수정 전</h4>
+              <h5>정답 가이드를 찾았지만 입장 표 행이 빠짐</h5>
+              <p>생성에 전달된 상점 표에는 답례품에서 <strong>획득하는</strong> 증표 4개와 5개가 있었습니다.</p>
+              <dl class="qa-outcomes">
+                <div><dt>Qwen3-8B</dt><dd>4개를 생성한 뒤 최종 보류</dd></div>
+                <div><dt>Gemma 4 E4B</dt><dd>4개·5개를 입장 수량으로 노출</dd></div>
+              </dl>
+            </div>
+            <div class="qa-state qa-after">
+              <h4>수정 후</h4>
+              <h5>두 모델 모두 증표 1개와 표 행을 인용</h5>
+              <p>같은 가이드에서 <strong>입장 재료 행</strong>과 <strong>광휘의 순례 열</strong>이 만나는 칸을 확인했습니다.</p>
+              <table class="qa-evidence" aria-label="공식 콘텐츠 정보의 입장 재료 행">
+                <thead><tr><th scope="col">던전명</th><th scope="col">생명의 순례</th><th scope="col" class="qa-highlight">광휘의 순례</th></tr></thead>
+                <tbody><tr><th scope="row">입장 재료</th><td>–</td><td class="qa-highlight">닳아버린 순례의 증표 <strong>1개</strong></td></tr></tbody>
+              </table>
+              <a class="qa-source" href="https://df.nexon.com/guide?no=1489">공식 가이드의 콘텐츠 정보 보기</a>
+            </div>
+          </div>
+        </figure>
+        <div class="qa-secondary">
+          <h3>유니크 특수장비 초월</h3>
+          <p>수정 전에는 둘 다 보류했습니다. 수정 후에는 Qwen이 레어리티별 소울 <strong>40개</strong>를 인용했고, Gemma는 같은 표 행을 받고도 생성에서 보류했습니다. <a class="qa-source" href="https://df.nexon.com/guide?no=1227">공식 초월 비용 표</a></p>
+        </div>
+        <p class="measurement-note">위 두 사례는 같은 질문의 격리 재실행 결과입니다. 모델 선택 점수는 별도 신규 7문항에서 집계했습니다.</p>
       </div>
     </section>
 
