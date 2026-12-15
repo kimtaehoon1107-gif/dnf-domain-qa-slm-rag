@@ -230,7 +230,7 @@
     .failure-card .resolution p { color: var(--ink); }
 
     .reproduce { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 28px; align-items: start; }
-    .reproduce-copy h3 { margin: 0; font-size: 1.6rem; }
+    .reproduce-copy h2 { margin: 0; font-size: 1.6rem; }
     .reproduce-copy p { color: var(--muted); }
     .code-stack { display: grid; gap: 12px; }
     .code-card { position: relative; padding: 19px 58px 19px 20px; border-radius: 16px; color: #eaf2f6; background: #071d2d; overflow-x: auto; }
@@ -333,7 +333,11 @@
     <section class="hero" id="top" aria-labelledby="portfolio-title">
       <div class="shell">
         <h1 id="portfolio-title">던파 AI 답변을 <span>공식 문서로 검증했습니다</span></h1>
-        <p class="hero-description">던전앤파이터 공식 문서로 질문과 기준 답안을 만들고, 로컬 RAG가 찾은 문서·답변·인용을 각각 평가했습니다.</p>
+        <p class="hero-description">공식 가이드와 공지로 질문과 기준 답안을 만들었습니다. AI가 필요한 문서를 찾았는지, 답변과 인용이 원문에 맞는지 따로 평가한 개인 프로젝트입니다.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#evaluation">평가 기록 보기</a>
+          <a class="button" href="#demo">68초 UI 데모 보기</a>
+        </div>
         <article class="evaluation-case" id="featured-evaluation" aria-labelledby="featured-evaluation-title">
           <header class="evaluation-case-header">
             <h2 id="featured-evaluation-title">평가 사례 · 광휘의 순례 입장 재료</h2>
@@ -353,14 +357,14 @@
               </dl>
             </li>
             <li class="evaluation-step evaluation-error">
-              <h3><span class="step-number" aria-hidden="true">03</span>실제 오답</h3>
-              <strong class="case-value">4개·5개</strong>
-              <p>Gemma는 답례품을 얻는 데 필요한 수량으로 답했습니다. 인용한 값은 답례품 개봉 시 <strong>획득량</strong>이었고, 입장 표 행은 모델 근거에서 빠졌습니다.</p>
+              <h3><span class="step-number" aria-hidden="true">03</span>수정 전 최종 응답</h3>
+              <strong class="case-value">Gemma 오답<br>Qwen 보류</strong>
+              <p>입장 재료 행이 근거에서 빠졌습니다. Gemma는 답례품 개봉 시 얻는 4개·5개를 필요한 수량으로 답했고, Qwen은 4개라고 초안을 만든 뒤 최종 답변을 보류했습니다.</p>
             </li>
             <li class="evaluation-step evaluation-pass">
               <h3><span class="step-number" aria-hidden="true">04</span>수정 후 재검증</h3>
               <strong class="case-value">두 모델 모두 1개</strong>
-              <p>입장 표 행을 보존하고 던전 열을 확인하도록 수정했습니다. 같은 질문에서 Qwen3-8B와 Gemma 4 E4B가 공식 표 행을 인용했습니다.</p>
+              <p>입장 재료 행을 남기고 질문에 해당하는 던전의 열을 검증하도록 고쳤습니다. 같은 질문에서 두 모델이 공식 표의 증표 1개를 인용했습니다.</p>
             </li>
           </ol>
           <footer class="evaluation-case-footer">
@@ -368,17 +372,13 @@
             <a href="https://df.nexon.com/guide?no=1489">공식 가이드 원문</a>
           </footer>
         </article>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#evaluation">평가 기록 보기</a>
-          <a class="button" href="#demo">68초 UI 데모 보기</a>
-        </div>
       </div>
     </section>
 
     <section class="section" id="demo" aria-labelledby="demo-heading">
       <div class="shell">
         <div class="section-head">
-          <h2 class="section-title" id="demo-heading">최신 UI 데모</h2>
+          <h2 class="section-title" id="demo-heading">최신 UI 데모 · 68초</h2>
           <p class="section-description">이벤트 보상표 답변에서 공식 원문을 열고, 근거가 없는 권장 명성 질문을 어떻게 보류하는지 보여줍니다.</p>
         </div>
         <figure class="demo-media">
@@ -391,18 +391,18 @@
           <figcaption class="demo-links">
             <a href="docs/assets/dnf-rag-demo-20261214.mp4?v=flow">68초 영상 파일</a>
             <a href="https://df.nexon.com/POP/common/event/event_reward_item.php?id=843">영상 속 공식 보상표</a>
-            <a href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/releases/tag/demo-recording-20260812">이전 10문항 녹화</a>
+            <a href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/releases/tag/demo-recording-20260812">8월 10문항 데모</a>
           </figcaption>
         </figure>
-        <p class="demo-note">2026-12-14 로컬 UI와 승인된 11월 28일 코퍼스로 녹화했습니다. 응답 대기 구간은 편집했습니다.</p>
+        <p class="demo-note">2026.12.14 로컬 데모 녹화. 11월 28일 기준 문서 모음을 사용했으며, 응답 대기 구간은 편집했습니다.</p>
       </div>
     </section>
 
     <section class="section section-soft" id="evaluation" aria-labelledby="evaluation-heading">
       <div class="shell">
         <div class="section-head">
-          <h2 class="section-title" id="evaluation-heading">같은 답변, 채점 기준에 따라 달라진 결과</h2>
-          <p class="section-description">2026년 8월 A6 문항 32개를 동결하고 한 번 실행했습니다. 저장 답변을 자동 채점한 뒤 사람이 질문·답변·공식 근거를 직접 대조했습니다.</p>
+          <h2 class="section-title" id="evaluation-heading">같은 답변 32건을 두 방식으로 채점했습니다</h2>
+          <p class="section-description">2026년 8월, 따로 보관한 평가 문항 32개(A6)를 한 번 실행했습니다. 그때 저장한 답변을 자동 채점하고 공식 원문과도 직접 대조했습니다.</p>
         </div>
         <div class="review-grid">
           <figure class="review-card">
@@ -411,7 +411,7 @@
               <div class="score-row"><span class="score-name">자동 채점</span><meter class="score-meter" min="0" max="32" value="7" aria-label="A6 자동 채점 정답"></meter><strong>7/32</strong></div>
               <div class="score-row"><span class="score-name">사람 최종 판정</span><meter class="score-meter score-meter-chosen" min="0" max="32" value="20" aria-label="A6 사람 최종 정답"></meter><strong>20/32</strong></div>
             </div>
-            <p>모델 출력은 같고 채점 방법만 달랐습니다. 12월 표 실험은 별도의 개발 문항을 사용했습니다.</p>
+            <p>두 수치는 같은 출력의 채점 결과입니다. 12월 표 사례와 모델 선택은 별도 개발 문항으로 확인했습니다.</p>
           </figure>
           <div class="review-card">
             <h3>실제 판정 예시</h3>
@@ -431,7 +431,7 @@
       <div class="shell" id="data">
         <div class="section-head">
           <h2 class="section-title" id="architecture-heading">전체 파이프라인</h2>
-          <p class="section-description">문서가 운영 스냅샷이 되는 과정과 질문에 답하는 과정을 나눠 봅니다. 보상표 답변이나 권장 명성 보류를 선택하면 데모에서 실제로 거친 경로가 강조됩니다.</p>
+          <p class="section-description">공식 문서를 수집하고 갱신하는 과정과, 질문에 답하거나 보류하는 과정을 나눴습니다. 보상표 답변과 권장 명성 보류가 실제로 거친 경로를 선택해 볼 수 있습니다.</p>
           <a class="pipeline-standalone" href="docs/pipeline.html">파이프라인 크게 보기</a>
         </div>
         <iframe class="pipeline-frame" id="pipelineFrame" src="docs/pipeline.html#embed"
@@ -469,8 +469,8 @@
         </div>
         <div class="model-summary">
           <div class="model-decision">
-            <h3>운영 모델은 Qwen3-8B 유지</h3>
-            <p>실제 검색에서 정확한 인용을 붙여 한 문항을 더 답했습니다. 두 모델 모두 근거 부족 질문 1건을 보류했고, 노출 오답은 0건이었습니다. 차이가 난 문항은 <a href="#failures">안톤 토벌전</a>입니다.</p>
+            <h3>로컬 데모 기본 모델: Qwen3-8B</h3>
+            <p>실제 검색을 포함한 개발용 7문항에서 Qwen이 정확한 인용을 붙여 한 문항을 더 답했습니다. 두 모델 모두 근거 부족 질문 1건을 보류했고, 이 표본에서 최종 오답을 보여준 경우는 없었습니다. 차이가 난 문항은 <a href="#failures">안톤 토벌전</a>입니다.</p>
           </div>
           <div class="model-cost">
             <h3>Gemma는 경량 후보</h3>
@@ -482,7 +482,7 @@
             <p>예열 후 응답 중앙값 · Qwen 9.19초, Gemma 8.93초</p>
           </div>
         </div>
-        <p class="measurement-note">RTX 5070 Laptop · 2026-12-14 개발 비교. 두 실험은 서로 다른 질문 세트를 사용했습니다. 실검색 신규 7문항은 한 번씩 측정했습니다.</p>
+        <p class="measurement-note">RTX 5070 Laptop에서 2026.12.14에 측정했습니다. 두 실험은 질문이 서로 다르며, 실검색 신규 7문항은 각 모델에서 한 번씩 실행했습니다.</p>
         <div class="hero-actions">
           <a class="button" href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/blob/main/docs/model-selection.md">실험 조건과 모델 선택 기록</a>
         </div>
@@ -493,7 +493,7 @@
       <div class="shell">
         <div class="section-head">
           <h2 class="section-title">표 QA 수정 전후</h2>
-          <p class="section-description">같은 질문을 다시 실행해, 정답이 있는 표 행을 보존하고 요청한 칸에서 수치를 검증했을 때 무엇이 달라지는지 확인했습니다.</p>
+          <p class="section-description">정답이 들어 있는 표 행을 모델에 전달하고, 질문에 해당하는 칸의 수치와 답변을 대조했습니다. 수정 전후에는 같은 질문을 사용했습니다.</p>
         </div>
         <figure class="qa-case">
           <figcaption>
@@ -526,7 +526,7 @@
           <h3>유니크 특수장비 초월</h3>
           <p>수정 전에는 둘 다 보류했습니다. 수정 후에는 Qwen이 레어리티별 소울 <strong>40개</strong>를 인용했고, Gemma는 같은 표 행을 받고도 생성에서 보류했습니다. <a class="qa-source" href="https://df.nexon.com/guide?no=1227">공식 초월 비용 표</a></p>
         </div>
-        <p class="measurement-note">위 두 사례는 같은 질문의 격리 재실행 결과입니다. 모델 선택 점수는 별도 신규 7문항에서 집계했습니다.</p>
+        <p class="measurement-note">위 두 사례는 기존 질문을 다시 실행한 결과입니다. 모델 선택 점수는 별도의 새 질문 7개로 집계했습니다.</p>
       </div>
     </section>
 
@@ -534,18 +534,18 @@
       <div class="shell">
         <div class="section-head">
           <h2 class="section-title">정답 표를 받고도 보류한 두 사례</h2>
-          <p class="section-description">같은 Gemma의 보류를 생성 초안과 검증 기록으로 추적하니 서로 다른 단계에서 답이 사라졌습니다.</p>
+          <p class="section-description">Gemma가 보류한 두 답변을 추적했습니다. 한 사례에서는 초안을 검증기가 막았고, 다른 사례에서는 모델이 초안에 답을 쓰지 않았습니다.</p>
         </div>
         <div class="failure-grid">
           <article class="failure-card">
             <h3>안톤 토벌전</h3>
             <div><h4>검증에서 보류</h4><p>마그토늄 8개를 생성했지만 문서 경로를 붙인 주장과 피로도를 함께 설명한 주장이 모두 탈락했습니다.</p></div>
-            <div class="resolution"><h4>재검증</h4><p>입장 재료 표 행을 직접 인용한 8개 답안은 통과했고 9개는 차단됐습니다.</p></div>
+            <div class="resolution"><h4>검증기 재확인</h4><p>입장 재료 표 행을 인용해 ‘마그토늄 8개’라고 한 답은 통과했고, ‘9개’라고 바꾸면 차단됐습니다.</p></div>
           </article>
           <article class="failure-card">
             <h3>유니크 특수장비 초월</h3>
             <div><h4>생성에서 보류</h4><p>레어리티별 소울 40개가 있는 표 행을 받았지만, 모델이 답변 주장을 내지 않았습니다.</p></div>
-            <div class="resolution"><h4>재검증</h4><p>40개는 통과했고, 인접 열의 36개를 레어리티별 소울로 답하면 차단됐습니다.</p></div>
+            <div class="resolution"><h4>검증기 재확인</h4><p>같은 표 행으로 ‘레어리티별 소울 40개’를 검증하니 통과했고, 인접 열의 36개를 사용하자 차단됐습니다.</p></div>
           </article>
         </div>
         <div class="hero-actions">
@@ -557,7 +557,7 @@
     <section class="section" id="reproduce">
       <div class="shell reproduce">
         <div class="reproduce-copy">
-          <h3>GPU 없이 회귀를,<br>로컬 모델로 실제 질문을.</h3>
+          <h2>테스트와 로컬 데모 실행</h2>
           <p>의존성을 설치한 뒤 모델과 GPU 없이 회귀 테스트를 실행할 수 있습니다. 실제 질의응답은 로컬 Ollama와 Qwen3-8B를 사용합니다.</p>
           <a class="button" href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/blob/main/README.md#재현과-기록">설치와 재현 방법</a>
         </div>
@@ -576,6 +576,7 @@
         <p class="footer-copy">본 페이지는 개인이 제작한 기술 포트폴리오이며 넥슨·네오플의 공식 서비스가 아닙니다. 게임 콘텐츠와 공식 문서의 권리는 네오플에 있습니다.</p>
       </div>
       <div class="footer-links">
+        <a href="https://kimtaehoon1107-gif.github.io/llm-portfolio/#dnf-qa">대표 포트폴리오</a>
         <a href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/blob/main/PORTFOLIO.md" target="_blank" rel="noreferrer">기술 보고서</a>
         <a href="https://github.com/kimtaehoon1107-gif" target="_blank" rel="noreferrer">GitHub</a>
       </div>
