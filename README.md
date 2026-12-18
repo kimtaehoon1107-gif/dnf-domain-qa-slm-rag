@@ -2,7 +2,7 @@
 
 던파 공식 문서에서 질문에 맞는 근거를 찾아 **답변과 원문 인용**을 함께 보여주는 로컬 RAG입니다. 입장과 권장, 표의 행과 열처럼 서로 다른 조건을 구분하고, 필요한 근거가 없으면 답변을 보류합니다.
 
-[제출용 페이지](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/) · [최신 데모 · 68초](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/#demo) · [모델 선택 기록](docs/model-selection.md) · [표 QA 사례](docs/table-qa-case-study.md) · [평가 작업 샘플](docs/evaluation-work-sample.md)
+[제출용 페이지](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/) · [최신 데모 · 68초](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/#demo) · [모델 선택 기록](docs/model-selection.md) · [표 QA 사례](docs/table-qa-case-study.md) · [평가 작업 샘플](docs/evaluation-work-sample.md) · [생성·검증 비교](docs/prompt-evaluation.md)
 
 ## 평가 작업 샘플
 
@@ -10,6 +10,7 @@
 | --- | --- |
 | 문항 작성·근거 판정 | 광휘의 순례에서 모델이 상점 보상 수량을 답한 원인을 추적하고, 수정 후 두 모델이 공식 표의 **입장 재료 1개**를 인용하는 것을 확인했습니다. [전후 비교](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/#featured-evaluation) |
 | 자동 채점·사람 판정 | **같은 A6 봉인 출력 32건**을 자동 채점하면 7건, 원문을 대조한 사람 최종 판정에서는 20건이 정답이었습니다. [판정 예시와 원본 기록](docs/evaluation-work-sample.md) |
+| 생성·검증 분리 | 12월 19일 로컬 개발 8문항에서 프롬프트 생성의 직접 근거 정답이 **3→4/6**, 두 근거 부족 문항의 최종 부분답변·보류는 후속 재검사에서 **2/2**였습니다. [단계별 비교와 남은 오류](docs/prompt-evaluation.md) |
 | 모델 선택 | 별도 12월 실검색 개발 표본에서 인용 포함 정답은 Qwen3-8B 6/6, Gemma 4 E4B 5/6이었습니다. 모델 VRAM은 5.61 GiB와 2.78 GiB였습니다. [실험 조건과 선택 이유](docs/model-selection.md) |
 
 ## 최신 UI 데모 · 68초
@@ -37,7 +38,7 @@ python -m pytest tests/v3 -q
 ```
 
 - [로컬 데모 실행 방법](PORTFOLIO.md#11-기술-스택과-재현) · [GitHub Actions 테스트 이력](https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/actions/workflows/tests.yml)
-- [기술 보고서](PORTFOLIO.md) · [평가·실험 기록](reports/v3/) · [초기 SLM 연구 기록](PORTFOLIO_REPORT.md)
+- [기술 보고서](PORTFOLIO.md) · [평가·연구 기록 안내](reports/README.md)
 
 ## Data Source Notice
 
