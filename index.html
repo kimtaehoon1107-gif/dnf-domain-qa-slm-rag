@@ -216,6 +216,17 @@
     .review-card { margin: 0; padding: clamp(16px, 2.4vw, 25px); border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
     .review-card h3 { margin: 0 0 8px; font-size: 1.12rem; color: var(--brand-deep-blue); }
     .review-card p { margin: 9px 0 0; color: var(--muted); font-size: .87rem; }
+    .recent-eval-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+    .recent-eval-grid .review-card { min-width: 0; }
+    .recent-eval-grid .score-row { grid-template-columns: 3.4rem minmax(0, 1fr) 3.5rem; }
+    .recent-note { color: var(--muted); font-size: .86rem; margin: 15px 0 0; }
+    .labeling-preview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+    .labeling-preview .review-card h3 { margin-bottom: 6px; }
+    .labeling-preview .review-card p { margin: 7px 0; font-size: .9rem; }
+    .labeling-preview .review-card a { font-size: .83rem; }
+    .labeling-subhead { margin-top: 38px; font-size: clamp(1.35rem, 2.5vw, 2rem); }
+    @media (max-width: 850px) { .recent-eval-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 650px) { .labeling-preview { grid-template-columns: 1fr; } }
     .review-card .score-row { grid-template-columns: 6.3rem minmax(0, 1fr) 3.6rem; }
     .review-decisions { display: grid; gap: 9px; margin: 10px 0 0; }
     .review-decisions > div { padding-top: 9px; border-top: 1px solid var(--line); }
@@ -319,7 +330,7 @@
       </a>
       <button class="menu-button" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu">☰</button>
       <nav class="nav-links" id="site-menu" aria-label="주요 메뉴">
-        <a href="#evaluation">평가</a>
+        <a href="#latest-evaluation">최근 평가</a>
         <a href="#demo">데모</a>
         <a href="#architecture">파이프라인</a>
         <a href="#model-selection">모델 선택</a>
@@ -335,7 +346,8 @@
         <h1 id="portfolio-title">던파 AI 답변을 <span>공식 문서로 검증했습니다</span></h1>
         <p class="hero-description">공식 가이드와 공지로 질문과 기준 답안을 만들었습니다. AI가 필요한 문서를 찾았는지, 답변과 인용이 원문에 맞는지 따로 평가한 개인 프로젝트입니다.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#evaluation">평가 기록 보기</a>
+          <a class="button button-primary" href="#latest-evaluation">최근 평가 보기</a>
+          <a class="button" href="#labeling-samples">라벨링 샘플 보기</a>
           <a class="button" href="#demo">68초 UI 데모 보기</a>
         </div>
         <article class="evaluation-case" id="featured-evaluation" aria-labelledby="featured-evaluation-title">
@@ -372,6 +384,54 @@
             <a href="https://df.nexon.com/guide?no=1489">공식 가이드 원문</a>
           </footer>
         </article>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="latest-evaluation" aria-labelledby="latest-evaluation-heading">
+      <div class="shell">
+        <div class="section-head">
+          <h2 class="section-title" id="latest-evaluation-heading">최근 평가와 라벨링 기록</h2>
+          <p class="section-description">12월 18~19일 개발 실험에서 공식 원문에 근거한 정답, 인용, 오답 및 보류를 각각 판정했습니다. 기존 초안의 개선과 새 문항의 실검색 결과를 구분했습니다.</p>
+        </div>
+        <div class="recent-eval-grid">
+          <figure class="review-card">
+            <figcaption><h3>기존 24문항 저장 초안</h3></figcaption>
+            <div class="score-list">
+              <div class="score-row"><span>초기</span><meter class="score-meter" min="0" max="20" value="12" aria-label="초기 정확 인용 정답 12개"></meter><strong>12/20</strong></div>
+              <div class="score-row"><span>재검증</span><meter class="score-meter score-meter-chosen" min="0" max="20" value="19" aria-label="재검증 정확 인용 정답 19개"></meter><strong>19/20</strong></div>
+            </div>
+            <p>기존 생성 결과를 재검증해 정답과 인용을 복구했습니다. 노출 오답 2→0, 적절 보류 4/4.</p>
+          </figure>
+          <figure class="review-card">
+            <figcaption><h3>별도 신규 10문항 실검색</h3></figcaption>
+            <div class="score-list">
+              <div class="score-row"><span>이전</span><meter class="score-meter" min="0" max="8" value="1" aria-label="이전 정확 인용 정답 1개"></meter><strong>1/8</strong></div>
+              <div class="score-row"><span>개선</span><meter class="score-meter score-meter-chosen" min="0" max="8" value="1" aria-label="개선 정확 인용 정답 1개"></meter><strong>1/8</strong></div>
+            </div>
+            <p>양쪽에서 동일한 답변이 나왔습니다. 정답을 생성했지만 검증에서 거절된 문제를 후속 분석했습니다.</p>
+          </figure>
+          <figure class="review-card">
+            <figcaption><h3>새 가격 질문 5개</h3></figcaption>
+            <div class="score-list">
+              <div class="score-row"><span>이전</span><meter class="score-meter" min="0" max="4" value="0" aria-label="이전 정확 인용 정답 0개"></meter><strong>0/4</strong></div>
+              <div class="score-row"><span>개선</span><meter class="score-meter score-meter-chosen" min="0" max="4" value="2" aria-label="개선 정확 인용 정답 2개"></meter><strong>2/4</strong></div>
+            </div>
+            <p>상품의 구매 가격과 상점 판매가를 구분했습니다. 같은 생성 초안 비교에서 노출 오답 0건, 적절 보류 1/1.</p>
+          </figure>
+        </div>
+        <p class="recent-note">막대는 각 세트에서 답할 수 있는 문항 중 모든 요청 사실과 정확한 인용을 제공한 문항 수입니다. 12월 평가는 AI의 원문 대조 개발 판정이며, 공개 코드와 별도의 로컬 개발본을 평가한 기록입니다.</p>
+        <div class="hero-actions"><a class="button button-primary" href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/blob/main/docs/latest-evaluation.md">평가 조건과 결과 보기</a><a class="button" href="#evaluation">8월 사람 판정 기록</a></div>
+        <div id="labeling-samples">
+          <h3 class="labeling-subhead">실제 라벨링 샘플 12개</h3>
+          <p>질문, 기준 답안, 원문, 원시 생성 및 최종 응답, 판정과 실패 원인을 기록했습니다. 사람 판정 2건과 AI 원문 대조 개발 판정 10건입니다.</p>
+          <div class="labeling-preview">
+            <article class="review-card"><h3>정답 인정 · 내금고Ⅱ</h3><p><strong>기준:</strong> 16단계 264칸</p><p><strong>실제:</strong> 264 칸</p><p>공백 차이로 자동 채점이 오판했습니다. 사람 판정에서 정답으로 확인했습니다.</p><a href="https://df.nexon.com/community/news/seriashop/357">공식 원문</a></article>
+            <article class="review-card"><h3>오답 · 나벨 기여도</h3><p><strong>기준:</strong> 매칭 3, 일반 2</p><p><strong>실제:</strong> 매칭 3, 일반 3</p><p>다른 콘텐츠의 값이 일반 난이도 답변에 연결됐습니다.</p><a href="https://df.nexon.com/guide?no=1512">공식 원문</a></article>
+            <article class="review-card"><h3>인용 오류 · 종말의 숭배자</h3><p><strong>기준:</strong> 기본 무소모, 심연 무료기회 미적용</p><p><strong>실제:</strong> 기본 무소모, 심연 소모</p><p>기록상 의미 정답이더라도 최후의 조율자 문서를 인용해 정확 인용에 실패했습니다.</p><a href="https://df.nexon.com/guide?no=1486">공식 원문</a></article>
+            <article class="review-card"><h3>과잉 보류 · 윈터 피로도 비약</h3><p><strong>기준:</strong> 4회차 1,250세라, 7회차 2,000세라</p><p><strong>실제:</strong> 최종 보류</p><p>원시 생성에서는 두 금액과 공식 표 행을 맞혔지만 검증기가 주장을 제거했습니다.</p><a href="https://df.nexon.com/community/news/seriashop/672">공식 원문</a></article>
+          </div>
+          <div class="hero-actions"><a class="button button-primary" href="https://github.com/kimtaehoon1107-gif/dnf-domain-qa-slm-rag/blob/main/docs/labeling-samples.md">12개 판정과 기준 보기</a><a class="button" href="docs/evaluation-labeling-samples.csv" download>CSV 다운로드</a><a class="button" href="docs/evaluation-labeling-samples.json">응답·인용 JSON</a></div>
+        </div>
       </div>
     </section>
 

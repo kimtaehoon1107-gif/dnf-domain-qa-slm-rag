@@ -2,9 +2,18 @@
 
 던파 공식 문서에서 질문에 맞는 근거를 찾아 **답변과 원문 인용**을 함께 보여주는 로컬 RAG입니다. 입장과 권장, 표의 행과 열처럼 서로 다른 조건을 구분하고, 필요한 근거가 없으면 답변을 보류합니다.
 
-[제출용 페이지](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/) · [최신 데모 · 68초](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/#demo) · [모델 선택 기록](docs/model-selection.md) · [표 QA 사례](docs/table-qa-case-study.md) · [평가 작업 샘플](docs/evaluation-work-sample.md) · [생성·검증 비교](docs/prompt-evaluation.md)
+[제출용 페이지](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/) · [최신 데모 · 68초](https://kimtaehoon1107-gif.github.io/dnf-domain-qa-slm-rag/#demo) · [모델 선택 기록](docs/model-selection.md) · [표 QA 사례](docs/table-qa-case-study.md) · [평가 작업 샘플](docs/evaluation-work-sample.md) · [최신 개발 평가](docs/latest-evaluation.md) · [라벨링 샘플 12개](docs/labeling-samples.md) · [생성·검증 비교](docs/prompt-evaluation.md)
 
 ## 평가 작업 샘플
+
+| 최근 개발 비교 | 수정 전 | 수정 후 | 비교 조건 |
+| --- | ---: | ---: | --- |
+| 12월 18일 표 QA 24문항 | 12/20 | 12/20 | 동일 환경 실검색, 정확 인용 정답 |
+| 같은 24문항 후속 검증 | 12/20 | 19/20 | 저장 초안 재검증, 정확 인용 정답 |
+| 12월 19일 신규 10문항 | 1/8 | 1/8 | 별도 실검색, 정확 인용 정답 |
+| 12월 19일 신규 가격 5문항 | 0/4 | 2/4 | 동일 생성 초안 검증 비교, 정확 인용 정답 |
+
+12월 수치는 별도 개발 세트의 AI 원문 대조 결과입니다. 최신 코드가 공개된 실행본과 다른 로컬 개발 실험이며 표본을 합산하지 않습니다. [평가 조건과 결과](docs/latest-evaluation.md) · [실제 라벨링 사례 12개와 CSV](docs/labeling-samples.md)
 
 | 보려는 내용 | 대표 결과 |
 | --- | --- |

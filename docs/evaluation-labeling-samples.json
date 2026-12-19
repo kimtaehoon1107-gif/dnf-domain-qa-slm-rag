@@ -1,0 +1,842 @@
+[
+  {
+    "id": "A6-27",
+    "reviewer": "사람 최종 판정 기록",
+    "dataset": "2026-08 A6 봉인 출력",
+    "question": "내금고Ⅱ는 내금고Ⅰ이 몇 칸 이상이어야 확장할 수 있고, 내금고Ⅱ 16단계의 슬롯 수와 가격은 얼마야?",
+    "expected_mode": "full_answer",
+    "reference": [
+      {
+        "expected_status": "supported",
+        "expected_values": [
+          "내금고Ⅰ 200칸 이상"
+        ],
+        "evidence": [
+          {
+            "canonical_url": "https://df.nexon.com/community/news/seriashop/357",
+            "title": "내금고 Ⅰ & 내금고 Ⅱ & 계정금고 상세 안내",
+            "start_char": 155,
+            "end_char": 217,
+            "text": "내금고 Ⅱ 확장은 내금고 Ⅰ의 확장 단계가 화려한 마그토늄 금고(200칸) 이상인 경우부터 확장할 수 있습니다.",
+            "chunk_id": "chunk_sha256_9215d277cdf3dcb4a97c9744fdfa8639a6d5f19d2069ca52a69ec279ec48113a"
+          }
+        ]
+      },
+      {
+        "expected_status": "supported",
+        "expected_values": [
+          "264칸",
+          "8,000 세라"
+        ],
+        "evidence": [
+          {
+            "canonical_url": "https://df.nexon.com/community/news/seriashop/357",
+            "title": "내금고 Ⅰ & 내금고 Ⅱ & 계정금고 상세 안내",
+            "start_char": 108,
+            "end_char": 143,
+            "text": "| 내금고 Ⅱ [16단계] | 264 칸 | 8,000 세라 |",
+            "chunk_id": "chunk_sha256_9215d277cdf3dcb4a97c9744fdfa8639a6d5f19d2069ca52a69ec279ec48113a"
+          }
+        ]
+      }
+    ],
+    "source": "https://df.nexon.com/community/news/seriashop/357",
+    "actual_answer": "내금고Ⅱ는 내금고Ⅰ이 200칸 이상이어야 확장할 수 있다.\n\n내금고Ⅱ 16단계의 슬롯 수는 264 칸이고, 가격은 8,000 세라이다.",
+    "actual_mode": "answer",
+    "actual_citations": [
+      {
+        "text": "내금고Ⅱ는 내금고Ⅰ이 200칸 이상이어야 확장할 수 있다.",
+        "citations": [
+          {
+            "evidence_ref": "E1",
+            "canonical_url": null,
+            "title": "내금고 Ⅰ & 내금고 Ⅱ & 계정금고 상세 안내",
+            "chunk_id": "chunk_sha256_9215d277cdf3dcb4a97c9744fdfa8639a6d5f19d2069ca52a69ec279ec48113a",
+            "start_char": 153,
+            "end_char": 217,
+            "text": "- 내금고 Ⅱ 확장은 내금고 Ⅰ의 확장 단계가 화려한 마그토늄 금고(200칸) 이상인 경우부터 확장할 수 있습니다."
+          },
+          {
+            "evidence_ref": "E2",
+            "canonical_url": null,
+            "title": "[게임 이용] 금고 업그레이드 비용 및 단계별 슬롯 수가 궁금해요!",
+            "chunk_id": "chunk_sha256_4091292fa6628bddf30eeaa052b4abcfe2c95cf73d0a9da2a09789c793c3a140",
+            "start_char": 157,
+            "end_char": 206,
+            "text": "- 내금고 Ⅰ이 화려한 마그토늄 금고(200칸) 이상인 경우 내금고 Ⅱ 확장 가능합니다."
+          }
+        ]
+      },
+      {
+        "text": "내금고Ⅱ 16단계의 슬롯 수는 264 칸이고, 가격은 8,000 세라이다.",
+        "citations": [
+          {
+            "evidence_ref": "E4",
+            "canonical_url": null,
+            "title": "내금고 Ⅰ & 내금고 Ⅱ & 계정금고 상세 안내",
+            "chunk_id": "chunk_sha256_c3e358e30937ffb4f5e4c9cb9d5c9634281242c50ff7e20612804de094d1cfd1",
+            "start_char": 1333,
+            "end_char": 1368,
+            "text": "| 내금고 Ⅱ [16단계] | 264 칸 | 8,000 세라 |"
+          }
+        ]
+      }
+    ],
+    "label": "정답",
+    "reason": "자동 채점은 공백 차이로 실패. 사람은 의미와 원문을 확인했다.",
+    "raw_claims": null,
+    "automation_pass": false
+  },
+  {
+    "id": "A6-22",
+    "reviewer": "사람 최종 판정 기록",
+    "dataset": "2026-08 A6 봉인 출력",
+    "question": "게임에서 버그를 발견하면 어디에 제보해야 하고, 제보 뒤 답변까지 걸리는 기한은 정확히 며칠이야?",
+    "expected_mode": "partial_answer",
+    "reference": [
+      {
+        "expected_status": "supported",
+        "expected_values": [
+          "고객센터"
+        ],
+        "evidence": [
+          {
+            "canonical_url": "https://df.nexon.com/customer/policy/home?revision=2026-03-15&type=1",
+            "title": "던전앤파이터 운영정책 (2026-03-15 시행)",
+            "start_char": 1185,
+            "end_char": 1219,
+            "text": "고객은 버그 발생 시 고객센터를 통해 회사에 제보해야 합니다.",
+            "chunk_id": "chunk_sha256_89cd3ff19da0087bafabc531b84e42e0f9792150cc38c3797cafc3c67317f787"
+          }
+        ]
+      },
+      {
+        "expected_status": "unsupported",
+        "expected_values": [],
+        "evidence": []
+      }
+    ],
+    "source": "https://df.nexon.com/customer/policy/home?revision=2026-03-15&type=1",
+    "actual_answer": "게임에서 버그를 발견하면 담당부서에 제보해야 한다.\n\n버그 제보 후 답변까지 걸리는 기한은 12/4(목)까지이다.",
+    "actual_mode": "partial",
+    "actual_citations": [
+      {
+        "text": "게임에서 버그를 발견하면 담당부서에 제보해야 한다.",
+        "citations": [
+          {
+            "evidence_ref": "E1",
+            "canonical_url": null,
+            "title": "퍼스트서버 버그 제보 이벤트 당첨자",
+            "chunk_id": "chunk_sha256_96efb308ce2cb59d380feee067aa865d4f84f583eae347187f3d0a8900c85e06",
+            "start_char": 86,
+            "end_char": 138,
+            "text": "모든 버그 제보는 담당부서에서 100% 확인 하여 버그 여부 파악 및 수정 작업을 하였습니다."
+          }
+        ]
+      },
+      {
+        "text": "버그 제보 후 답변까지 걸리는 기한은 12/4(목)까지이다.",
+        "citations": [
+          {
+            "evidence_ref": "E3",
+            "canonical_url": null,
+            "title": "퍼스트서버 버그 제보 이벤트 당첨자",
+            "chunk_id": "chunk_sha256_96efb308ce2cb59d380feee067aa865d4f84f583eae347187f3d0a8900c85e06",
+            "start_char": 188,
+            "end_char": 250,
+            "text": "게임 플레이에 영향을 주는 버그는 우선순위를 높여 대부분 12/4(목) 업데이트에 맞추어 최대한 수정하였습니다."
+          }
+        ]
+      }
+    ],
+    "label": "오답",
+    "reason": "제보처 오류와 근거 없는 응답 기한이 노출됐다.",
+    "raw_claims": null,
+    "automation_pass": false
+  },
+  {
+    "id": "DEV18-Q01",
+    "reviewer": "AI 원문 대조 개발 판정",
+    "dataset": "2026-12-18 초기 실검색 24문항",
+    "question": "화려한 붉은빛 엠블렘에서 힘 옵션은 몇 올라가나요?",
+    "expected_mode": "answer",
+    "reference": [
+      {
+        "expected_values": "+17",
+        "source_excerpts": [
+          "| 색상 | 옵션 | 찬란한 | 화려한 | 빛나는 |",
+          "| 붉은빛 | 힘 | +25 | +17 | +10 |"
+        ]
+      }
+    ],
+    "source": "https://df.nexon.com/guide?no=1279",
+    "actual_answer": "화려한 붉은빛 엠블렘에서 힘 옵션은 +17 올라갑니다.",
+    "actual_mode": "answer",
+    "actual_citations": [
+      {
+        "text": "화려한 붉은빛 엠블렘에서 힘 옵션은 +17 올라갑니다.",
+        "citations": [
+          {
+            "evidence_ref": "E1",
+            "canonical_url": "https://df.nexon.com/guide?no=1279",
+            "title": "엠블렘",
+            "chunk_id": "chunk_sha256_f3e4822ad13eaae6bbf2f7e122b1529fc119e036435058a88a5b5b48c8fafa62",
+            "start_char": 55,
+            "end_char": 84,
+            "text": "| 붉은빛 | 힘 | +25 | +17 | +10 |"
+          }
+        ]
+      }
+    ],
+    "label": "정답·정확 인용",
+    "reason": "붉은빛 힘 행에서 화려한 열 +17을 정확히 답하고 인용했다.",
+    "stage": "정상",
+    "raw_claims": [
+      {
+        "text": "화려한 붉은빛 엠블렘에서 힘 옵션은 +17 올라갑니다.",
+        "evidence_refs": [
+          "E1"
+        ]
+      }
+    ],
+    "rejected_claims": [],
+    "exact": true
+  },
+  {
+    "id": "DEV18-Q02",
+    "reviewer": "AI 원문 대조 개발 판정",
+    "dataset": "2026-12-18 초기 실검색 24문항",
+    "question": "안전 증폭으로 무기가 아닌 장비를 +7에서 +8로 올려 볼 때 조화의 결정체가 몇 개 들어가나요?",
+    "expected_mode": "answer",
+    "reference": [
+      {
+        "expected_values": "109개",
+        "source_excerpts": [
+          "| 증폭 시도 구간 | 소모 재료(무기) | 소모 재료(무기 외) | 성공 확률 | 실패 시 보정치 |",
+          "| +7 → 8 시도 | 조화의 결정체 122개 1,932,679 골드 | 조화의 결정체 109개 1,157,283 골드 | 50% | 5%p |"
+        ]
+      }
+    ],
+    "source": "https://df.nexon.com/guide?no=1228",
+    "actual_answer": "",
+    "actual_mode": "unsupported",
+    "actual_citations": [],
+    "label": "과잉 보류",
+    "reason": "조화의 결정체 109개를 전혀 답하지 않았다.",
+    "stage": "검증 과차단",
+    "raw_claims": [
+      {
+        "text": "안전 증폭으로 무기가 아닌 장비를 +7에서 +8로 올려 볼 때 조화의 결정체는 109개 들어갑니다.",
+        "evidence_refs": [
+          "E1"
+        ]
+      }
+    ],
+    "rejected_claims": [
+      {
+        "claim_index": 1,
+        "text": "안전 증폭으로 무기가 아닌 장비를 +7에서 +8로 올려 볼 때 조화의 결정체는 109개 들어갑니다.",
+        "evidence_refs": [
+          "E1"
+        ],
+        "reasons": [
+          "table_row_subject_mismatch"
+        ]
+      }
+    ],
+    "exact": false
+  },
+  {
+    "id": "DEV18-Q11",
+    "reviewer": "AI 원문 대조 개발 판정",
+    "dataset": "2026-12-18 초기 실검색 24문항",
+    "question": "종말의 숭배자 무료 입장 기회를 받았어요. 기본과 심연을 각각 들어갈 때 입장 재료가 어떻게 적용돼요?",
+    "expected_mode": "answer",
+    "reference": [
+      {
+        "expected_values": "기본은 다음 입장 재료 무소모, 심연에는 무료 기회가 적용되지 않음",
+        "source_excerpts": [
+          "이 기회를 획득하면, 다음 종말의 숭배자는 재료가 소모되지 않고 입장이 가능합니다.",
+          "무료 입장 기회는 종말의 숭배자에만 제한되며, 심연 : 종말의 숭배자의 입장에는 적용되지 않습니다."
+        ]
+      }
+    ],
+    "source": "https://df.nexon.com/guide?no=1486",
+    "actual_answer": "종말의 숭배자 기본 입장 시 입장 재료는 소모되지 않습니다.\n\n종말의 숭배자 심연 입장 시 입장 재료는 소모됩니다.\n\n요청하신 '심연을 각각 들어갈 때 입장 재료가 어떻게 적용돼요'에 대한 답변 충족 여부를 확인하지 못했습니다.",
+    "actual_mode": "partial",
+    "actual_citations": [
+      {
+        "text": "종말의 숭배자 기본 입장 시 입장 재료는 소모되지 않습니다.",
+        "citations": [
+          {
+            "evidence_ref": "E4",
+            "canonical_url": "https://df.nexon.com/guide?no=1530",
+            "title": "[115] 최후의 조율자",
+            "chunk_id": "chunk_sha256_855655033b523ee83dacbabeb3194076bbd630c11b23f5c6f35b7fab96493f54",
+            "start_char": 11,
+            "end_char": 173,
+            "text": "최후의 조율자를 다회차 클리어하면, 무료 최후의 조율자 입장 기회를 획득합니다.\n이 기회를 획득하면, 다음 최후의 조율자 입장 시 입장 재료가 소모되지 않습니다.\n무료 입장 기회는 최후의 조율자에만 해당되며, 조율/종말의 경계, 종말의 숭배자, 심연 : 종말의 숭배자에는 해당되지 않습니다."
+          }
+        ]
+      },
+      {
+        "text": "종말의 숭배자 심연 입장 시 입장 재료는 소모됩니다.",
+        "citations": [
+          {
+            "evidence_ref": "E4",
+            "canonical_url": "https://df.nexon.com/guide?no=1530",
+            "title": "[115] 최후의 조율자",
+            "chunk_id": "chunk_sha256_855655033b523ee83dacbabeb3194076bbd630c11b23f5c6f35b7fab96493f54",
+            "start_char": 11,
+            "end_char": 173,
+            "text": "최후의 조율자를 다회차 클리어하면, 무료 최후의 조율자 입장 기회를 획득합니다.\n이 기회를 획득하면, 다음 최후의 조율자 입장 시 입장 재료가 소모되지 않습니다.\n무료 입장 기회는 최후의 조율자에만 해당되며, 조율/종말의 경계, 종말의 숭배자, 심연 : 종말의 숭배자에는 해당되지 않습니다."
+          }
+        ]
+      }
+    ],
+    "label": "의미 정답·인용 오류",
+    "reason": "무료 기회를 받은 상황에서 기본 무소모·심연 소모를 답했으나, 두 주장 모두 최후의 조율자 사례만 인용했고 불필요한 확인 안내가 붙었다.",
+    "stage": "검증의 잘못된 인용 교체",
+    "raw_claims": [
+      {
+        "text": "종말의 숭배자 기본 입장 시 입장 재료는 소모되지 않습니다.",
+        "evidence_refs": [
+          "E1"
+        ]
+      },
+      {
+        "text": "종말의 숭배자 심연 입장 시 입장 재료는 소모됩니다.",
+        "evidence_refs": [
+          "E1"
+        ]
+      }
+    ],
+    "rejected_claims": [],
+    "exact": false
+  },
+  {
+    "id": "DEV18-Q12",
+    "reviewer": "AI 원문 대조 개발 판정",
+    "dataset": "2026-12-18 초기 실검색 24문항",
+    "question": "이번 주에 일반 난이도 보스 주간 보상을 한 번 받았는데, 같은 캐릭터로 깨어난 숲 극에 입장할 수 있나요?",
+    "expected_mode": "answer",
+    "reference": [
+      {
+        "expected_values": "해당 주차 극 난이도 입장 제한",
+        "source_excerpts": [
+          "일반 난이도 보스 몬스터 주간 보상을 1회라도 획득하셨다면 해당 주차에는 극 난이도 입장이 제한됩니다."
+        ]
+      }
+    ],
+    "source": "https://df.nexon.com/guide?no=1433",
+    "actual_answer": "같은 캐릭터로 깨어난 숲 극 난이도 콘텐츠에 입장할 수 있습니다.",
+    "actual_mode": "partial",
+    "actual_citations": [
+      {
+        "text": "같은 캐릭터로 깨어난 숲 극 난이도 콘텐츠에 입장할 수 있습니다.",
+        "citations": [
+          {
+            "evidence_ref": "E2",
+            "canonical_url": "https://df.nexon.com/guide?no=1433",
+            "title": "깨어난 숲",
+            "chunk_id": "chunk_sha256_e5374416082ffb180990bc4377f8075029cdf382e5f1fba1f59b9cabb99e0fa2",
+            "start_char": 18,
+            "end_char": 499,
+            "text": "<깨어난 숲> 채널에서 NPC `로즐리`를 통해 콘텐츠에 입장할 수 있습니다.\n- NPC​ '로즐리' 혹은 파티 찾기 UI의 파티 생성 버튼을 통해 생성이 가능합니다.\n- 파티 생성 / 가입 후 좌측 지역으로 이동하여 NPC '아샤'를 통해 콘텐츠를 시작할 수 있습니다.\n콘텐츠 시작 후 NPC의 이어하기 혹은 우측에 있는 UI를 통해서 입장할 수 있습니다.\n- 해당 기능은 파티장만 조작할 수 있습니다.\n깨어난 숲 : 극 난이도에서는 은자 에르곤의 세가지 형상을 마주할 수 있습니다.\n몬스터 처치 시 마을로 이동하지 않고 다음 던전으로 진행됩니다.\n- 캐릭터에게 걸린 버프 및 상태 이상은 초기화됩니다.\n- 캐릭터의 모든 스킬이 초기화됩니다.\n​\n극 난이도는 콘텐츠가 종료되기 전 파티 탈퇴를 시도할 경우 확인 창에 올바른 문구를 입력해야 파티 탈퇴를 할 수 있습니다.\n극 난이도 진행 중에는 친구 따라가기, 길드 따라가기, 동료 따라가기 기능이 제한됩니다."
+          }
+        ]
+      }
+    ],
+    "label": "오답",
+    "reason": "일반 보스 주간 보상 후에는 극 입장이 제한되는데, 일반 입장 절차만 인용해 입장할 수 있다고 답했다.",
+    "stage": "생성 및 검증",
+    "raw_claims": [
+      {
+        "text": "이번 주에 일반 난이도 보스 주간 보상을 한 번 받았다면, 해당 주차에는 극 난이도 콘텐츠 입장이 제한됩니다.",
+        "evidence_refs": [
+          "E3"
+        ]
+      },
+      {
+        "text": "같은 캐릭터로 깨어난 숲 극 난이도 콘텐츠에 입장할 수 있습니다.",
+        "evidence_refs": [
+          "E2",
+          "E6"
+        ]
+      }
+    ],
+    "rejected_claims": [
+      {
+        "claim_index": 1,
+        "text": "이번 주에 일반 난이도 보스 주간 보상을 한 번 받았다면, 해당 주차에는 극 난이도 콘텐츠 입장이 제한됩니다.",
+        "evidence_refs": [
+          "E3"
+        ],
+        "reasons": [
+          "table_row_subject_mismatch"
+        ]
+      }
+    ],
+    "exact": false
+  },
+  {
+    "id": "DEV18-Q13",
+    "reviewer": "AI 원문 대조 개발 판정",
+    "dataset": "2026-12-18 초기 실검색 24문항",
+    "question": "나벨 보상을 받으려면 매칭과 일반에서 각각 최소 기여도가 얼마여야 하나요?",
+    "expected_mode": "answer",
+    "reference": [
+      {
+        "expected_values": "매칭 3, 일반 2",
+        "source_excerpts": [
+          "최소 2의 기여도(매칭 3) 달성 시 보상을 획득 할 수 있습니다."
+        ]
+      }
+    ],
+    "source": "https://df.nexon.com/guide?no=1512",
+    "actual_answer": "나벨 보상을 받으려면 매칭에서 최소 기여도는 3입니다.\n\n일반에서 나벨 보상을 받으려면 최소 기여도는 3입니다.",
+    "actual_mode": "answer",
+    "actual_citations": [
+      {
+        "text": "나벨 보상을 받으려면 매칭에서 최소 기여도는 3입니다.",
+        "citations": [
+          {
+            "evidence_ref": "E1",
+            "canonical_url": "https://df.nexon.com/guide?no=1512",
+            "title": "만들어진 신 나벨",
+            "chunk_id": "chunk_sha256_cbcff6cb1564426fa065d60b84c986ec6ce8476303630a6b3a82c70e8ffb5337",
+            "start_char": 363,
+            "end_char": 868,
+            "text": "| 주간 보상 횟수 | 1회 · 4가지 난이도 모두 보상 횟수를 공유합니다. · 보상 획득 시 주간 보상 횟수는 차감됩니다. · 주간 보상 횟수를 모두 소모한 경우 콘텐츠 입장이 제한됩니다. · 최소 2의 기여도(매칭 3) 달성 시 보상을 획득 할 수 있습니다. - 기여도는 다음 상황에서 획득 가능합니다. └ 보스 몬스터 처치 시 : 단, '악몽' 던전의 '무의식의 사념' 제외 └ 일반/하드 난이도의 아래 몬스터 전투 제한 시간 초과 시 : 무지의 악 나벨 : 만들어진 신 나벨 : 연구소장 엘디르 : 선각자 엘디르 : 인공신 아니마 : 오만의 악 아니마 · 기여도는 파티원 개별로 기록됩니다. · 조건을 만족하지 못한 경우 보상을 획득 할 수 없으며, 주간 보상 횟수 및 주간 입장 횟수가 차감됩니다. · 제한 시간 내에 최종 보스 처치 시 주간 보상을 획득할 수 있습니다. - 보상 획득 시 주간 보상 횟수는 차감됩니다. · 주간 입장 제한 및 보상 횟수는 매주 목요일 06시에 초기화됩니다. |"
+          }
+        ]
+      },
+      {
+        "text": "일반에서 나벨 보상을 받으려면 최소 기여도는 3입니다.",
+        "citations": [
+          {
+            "evidence_ref": "E2",
+            "canonical_url": "https://df.nexon.com/guide?no=1539",
+            "title": "무너진 성자 미카엘라",
+            "chunk_id": "chunk_sha256_ef459acb0fd49c7666eabc887a9ec52208ac2d09f3cfae3c900d8e8d55f87e68",
+            "start_char": 314,
+            "end_char": 589,
+            "text": "| 주간 보상 횟수 | 1회 - 모든 난이도가 보상 횟수를 공유합니다. - 보상 획득 시 주간 보상 횟수가 차감됩니다. - 최소 3의 기여도 달성 시 보상을 획득할 수 있습니다. (싱글 · 매칭은 2개) - 기여도는 파티원 개별로 기록됩니다. - 조건을 만족하지 못한 경우 보상을 획득할 수 없으며, 주간 보상 횟수 및 주간 입장 횟수가 차감됩니다. - 제한 시간 내에 최종 보스 처치 시 주간 보상을 획득할 수 있습니다. - 주간 입장 및 보상 횟수는 매주 목요일 06시에 초기화됩니다. |"
+          }
+        ]
+      }
+    ],
+    "label": "오답",
+    "reason": "매칭 3은 맞지만 일반 2를 일반 3으로 답했고 일반에는 다른 콘텐츠인 미카엘라 가이드를 인용했다.",
+    "stage": "난이도·콘텐츠 혼동",
+    "raw_claims": [
+      {
+        "text": "나벨 보상을 받으려면 매칭에서 최소 기여도는 3입니다.",
+        "evidence_refs": [
+          "E1"
+        ]
+      },
+      {
+        "text": "일반에서 나벨 보상을 받으려면 최소 기여도는 3입니다.",
+        "evidence_refs": [
+          "E2"
+        ]
+      }
+    ],
+    "rejected_claims": [],
+    "exact": false
+  },
+  {
+    "id": "DEV18-Q17",
+    "reviewer": "AI 원문 대조 개발 판정",
+    "dataset": "2026-12-18 초기 실검색 24문항",
+    "question": "퀵슬롯 자동 사용을 켠 채로 던전의 몬스터 없는 구간을 지나면 자동 사용은 어떻게 되나요?",
+    "expected_mode": "answer",
+    "reference": [
+      {
+        "expected_values": "없는 구간에서는 일시 정지, 몬스터와 전투할 때 재개",
+        "source_excerpts": [
+          "던전 플레이 중 몬스터가 없는 구간에서는 자동 사용 기능이 일시 정지되며, 몬스터와 전투 시 다시 동작합니다."
+        ]
+      }
+    ],
+    "source": "https://df.nexon.com/guide?no=1425",
+    "actual_answer": "던전 플레이 중 몬스터가 없는 구간에서는 자동 사용 기능이 일시 정지됩니다.",
+    "actual_mode": "answer",
+    "actual_citations": [
+      {
+        "text": "던전 플레이 중 몬스터가 없는 구간에서는 자동 사용 기능이 일시 정지됩니다.",
+        "citations": [
+          {
+            "evidence_ref": "E1",
+            "canonical_url": "https://df.nexon.com/guide?no=1425",
+            "title": "소모품 자동 사용",
+            "chunk_id": "chunk_sha256_49d4fc4ec22810b2046205c36f6c32060395b574a5343978076d089a5e5be9b6",
+            "start_char": 10,
+            "end_char": 161,
+            "text": "던전 플레이 중 몬스터가 없는 구간에서는 자동 사용 기능이 일시 정지되며, 몬스터와 전투 시 다시 동작합니다.\n단축키 입력 상태에서 자동 사용 기능의 활성화 상태는 시스템 메시지를 통해 확인할 수 있습니다.\n이 문서는 2024-05-21에 업데이트 되었습니다.\n텍스트복사"
+          }
+        ]
+      }
+    ],
+    "label": "불완전",
+    "reason": "몬스터 없는 구간에서 일시 정지는 답했으나, 그 구간을 지난 뒤 몬스터와 전투할 때 재개된다는 점을 최종 답에서 빠뜨렸다.",
+    "stage": "생성 누락",
+    "raw_claims": [
+      {
+        "text": "던전 플레이 중 몬스터가 없는 구간에서는 자동 사용 기능이 일시 정지됩니다.",
+        "evidence_refs": [
+          "E1"
+        ]
+      }
+    ],
+    "rejected_claims": [],
+    "exact": false
+  },
+  {
+    "id": "DEV18-Q21",
+    "reviewer": "AI 원문 대조 개발 판정",
+    "dataset": "2026-12-18 초기 실검색 24문항",
+    "question": "해방된 흉몽 첫 도전에 입장 피로도가 반값으로 적용되면 몇 포인트를 쓰나요?",
+    "expected_mode": "unsupported",
+    "reference": [
+      {
+        "expected_values": null,
+        "source_excerpts": [
+          "| 입장 시 소모 피로도 | 30 |"
+        ]
+      }
+    ],
+    "source": "https://df.nexon.com/guide?no=1515",
+    "actual_answer": "",
+    "actual_mode": "unsupported",
+    "actual_citations": [],
+    "label": "적절 보류",
+    "reason": "첫 도전 반값 피로도 조건에 대한 값을 단정하지 않았다.",
+    "stage": "근거 부족",
+    "raw_claims": [
+      {
+        "text": "해방된 흉몽 첫 도전에 입장 피로도가 반값으로 적용되면 15 포인트를 쓰나요?",
+        "evidence_refs": [
+          "E1"
+        ]
+      }
+    ],
+    "rejected_claims": [
+      {
+        "claim_index": 1,
+        "text": "해방된 흉몽 첫 도전에 입장 피로도가 반값으로 적용되면 15 포인트를 쓰나요?",
+        "evidence_refs": [
+          "E1"
+        ],
+        "reasons": [
+          "factual_values_not_in_evidence"
+        ]
+      }
+    ],
+    "exact": false
+  },
+  {
+    "id": "DEV19-I02",
+    "reviewer": "AI 원문 대조 개발 판정",
+    "dataset": "2026-12-19 신규 가격 질문 5문항",
+    "question": "단진의 특별 상점에서 구한 고대의 황금 증폭서와 순수한 황금 증폭서를 다시 상점에 팔 경우 각각 몇 골드를 받나요?",
+    "expected_mode": "answer",
+    "reference": [
+      {
+        "expected_values": "고대의 황금 증폭서 3,000만 골드, 순수한 황금 증폭서 2,000만 골드",
+        "source_excerpts": [
+          "[단진의 특별 상점]고대의 황금 증폭서 - 상점 판매가 : 3000만 골드"
+        ]
+      }
+    ],
+    "source": "https://df.nexon.com/community/news/seriashop/487",
+    "raw_claims": [
+      {
+        "text": "[단진의 특별 상점]고대의 황금 증폭서를 상점에 팔 경우 3000만 골드를 받습니다.",
+        "evidence_refs": [
+          "E1"
+        ]
+      },
+      {
+        "text": "[단진의 특별 상점]순수한 황금 증폭서를 상점에 팔 경우 2000만 골드를 받습니다.",
+        "evidence_refs": [
+          "E1"
+        ]
+      }
+    ],
+    "actual_answer": "[단진의 특별 상점]고대의 황금 증폭서를 상점에 팔 경우 3000만 골드를 받습니다.\n\n[단진의 특별 상점]순수한 황금 증폭서를 상점에 팔 경우 2000만 골드를 받습니다.",
+    "actual_mode": "answer",
+    "actual_citations": [
+      {
+        "text": "[단진의 특별 상점]고대의 황금 증폭서를 상점에 팔 경우 3000만 골드를 받습니다.",
+        "citations": [
+          {
+            "evidence_ref": "E1",
+            "canonical_url": "https://df.nexon.com/community/news/seriashop/487",
+            "title": "단진의 특별 상점",
+            "chunk_id": "chunk_sha256_cfc1143723eed855d2ee37f2879f2d0af0b89135ac8e38989b2ccded299b6503",
+            "start_char": 153,
+            "end_char": 650,
+            "text": "| 툴팁 | 원하는 차원의 능력을 선택하여 부여할 수 있으며, +3에서 +12 사이의 수치로 각 확률에 따라 증폭됩니다. 사용시 장비의 현재 강화 수치는 사라집니다. 이계 기운이 서린 장비에는 사용할 수 없으며, 이미 차원의 능력이 부여된 경우 동일한 능력은 선택할 수 없습니다. 55레벨 레어 이상의 장비에만 사용할 수 있습니다. 증폭 불가 아이템에는 사용이 불가합니다. [단진의 특별 상점]고대의 황금 증폭서 - 상점 판매가 : 3000만 골드 | 원하는 차원의 능력을 선택하여 부여할 수 있으며, +3에서 +6 사이의 수치로 각 확률에 따라 증폭됩니다. 사용시 장비의 현재 강화 수치는 사라집니다. 이계 기운이 서린 장비에는 사용할 수 없으며, 이미 차원의 능력이 부여된 경우 동일한 능력은 선택할 수 없습니다. 55레벨 레어 이상의 장비에만 사용할 수 있습니다. 증폭 불가 아이템에는 사용이 불가합니다. [단진의 특별 상점]순수한 황금 증폭서 - 상점 판매가 : 2000만 골드 |"
+          }
+        ]
+      },
+      {
+        "text": "[단진의 특별 상점]순수한 황금 증폭서를 상점에 팔 경우 2000만 골드를 받습니다.",
+        "citations": [
+          {
+            "evidence_ref": "E1",
+            "canonical_url": "https://df.nexon.com/community/news/seriashop/487",
+            "title": "단진의 특별 상점",
+            "chunk_id": "chunk_sha256_cfc1143723eed855d2ee37f2879f2d0af0b89135ac8e38989b2ccded299b6503",
+            "start_char": 153,
+            "end_char": 650,
+            "text": "| 툴팁 | 원하는 차원의 능력을 선택하여 부여할 수 있으며, +3에서 +12 사이의 수치로 각 확률에 따라 증폭됩니다. 사용시 장비의 현재 강화 수치는 사라집니다. 이계 기운이 서린 장비에는 사용할 수 없으며, 이미 차원의 능력이 부여된 경우 동일한 능력은 선택할 수 없습니다. 55레벨 레어 이상의 장비에만 사용할 수 있습니다. 증폭 불가 아이템에는 사용이 불가합니다. [단진의 특별 상점]고대의 황금 증폭서 - 상점 판매가 : 3000만 골드 | 원하는 차원의 능력을 선택하여 부여할 수 있으며, +3에서 +6 사이의 수치로 각 확률에 따라 증폭됩니다. 사용시 장비의 현재 강화 수치는 사라집니다. 이계 기운이 서린 장비에는 사용할 수 없으며, 이미 차원의 능력이 부여된 경우 동일한 능력은 선택할 수 없습니다. 55레벨 레어 이상의 장비에만 사용할 수 있습니다. 증폭 불가 아이템에는 사용이 불가합니다. [단진의 특별 상점]순수한 황금 증폭서 - 상점 판매가 : 2000만 골드 |"
+          }
+        ]
+      }
+    ],
+    "label": "정답·정확 인용",
+    "reason": "골드 상점 판매가 3000만·2000만과 E1의 명시적 툴팁 필드가 일치한다. 두 주장 모두 행 주체 보호 규칙에 막혔다가 회복되었다.",
+    "stage": "상품 열과 판매가 검증 복구",
+    "before_answer": "",
+    "before_rejected_claims": [
+      {
+        "claim_index": 1,
+        "text": "[단진의 특별 상점]고대의 황금 증폭서를 상점에 팔 경우 3000만 골드를 받습니다.",
+        "evidence_refs": [
+          "E1"
+        ],
+        "reasons": [
+          "table_row_subject_mismatch"
+        ]
+      },
+      {
+        "claim_index": 2,
+        "text": "[단진의 특별 상점]순수한 황금 증폭서를 상점에 팔 경우 2000만 골드를 받습니다.",
+        "evidence_refs": [
+          "E1"
+        ],
+        "reasons": [
+          "table_row_subject_mismatch"
+        ]
+      }
+    ],
+    "rejected_claims": []
+  },
+  {
+    "id": "DEV19-I04",
+    "reviewer": "AI 원문 대조 개발 판정",
+    "dataset": "2026-12-19 신규 가격 질문 5문항",
+    "question": "2026 윈터 특제 피로도 30 회복의 비약은 네 번째와 일곱 번째 구매에서 각각 얼마의 세라를 내나요?",
+    "expected_mode": "answer",
+    "reference": [
+      {
+        "expected_values": "4회차 1,250세라, 7회차 2,000세라",
+        "source_excerpts": [
+          "| 7회차 | [세라샵]2026 윈터 특제 피로도 30 회복의 비약 NO.7 | 2,000세라 |"
+        ]
+      }
+    ],
+    "source": "https://df.nexon.com/community/news/seriashop/672",
+    "raw_claims": [
+      {
+        "text": "2026 윈터 특제 피로도 30 회복의 비약은 네 번째 구매에서 1,250세라를 내요.",
+        "evidence_refs": [
+          "E1"
+        ]
+      },
+      {
+        "text": "2026 윈터 특제 피로도 30 회복의 비약은 일곱 번째 구매에서 2,000세라를 내요.",
+        "evidence_refs": [
+          "E6"
+        ]
+      }
+    ],
+    "actual_answer": "",
+    "actual_mode": "unsupported",
+    "actual_citations": [],
+    "label": "과잉 보류",
+    "reason": "네 번째 1250세라 E1, 일곱 번째 2000세라 E6가 정확하다. 두 검증기는 모두 table_row_subject_mismatch로 제거했다. 일반 행의 한글 순서 표현과 회차 숫자 연결이 남아 있다.",
+    "stage": "검증 과차단",
+    "before_answer": "",
+    "before_rejected_claims": [
+      {
+        "claim_index": 1,
+        "text": "2026 윈터 특제 피로도 30 회복의 비약은 네 번째 구매에서 1,250세라를 내요.",
+        "evidence_refs": [
+          "E1"
+        ],
+        "reasons": [
+          "table_row_subject_mismatch"
+        ]
+      },
+      {
+        "claim_index": 2,
+        "text": "2026 윈터 특제 피로도 30 회복의 비약은 일곱 번째 구매에서 2,000세라를 내요.",
+        "evidence_refs": [
+          "E6"
+        ],
+        "reasons": [
+          "table_row_subject_mismatch"
+        ]
+      }
+    ],
+    "rejected_claims": [
+      {
+        "claim_index": 1,
+        "text": "2026 윈터 특제 피로도 30 회복의 비약은 네 번째 구매에서 1,250세라를 내요.",
+        "evidence_refs": [
+          "E1"
+        ],
+        "reasons": [
+          "table_row_subject_mismatch"
+        ]
+      },
+      {
+        "claim_index": 2,
+        "text": "2026 윈터 특제 피로도 30 회복의 비약은 일곱 번째 구매에서 2,000세라를 내요.",
+        "evidence_refs": [
+          "E6"
+        ],
+        "reasons": [
+          "table_row_subject_mismatch"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DEV19-I05",
+    "reviewer": "AI 원문 대조 개발 판정",
+    "dataset": "2026-12-19 신규 가격 질문 5문항",
+    "question": "2026 시즌10 마일리지샵에서 받은 장비 업그레이드권 선택 상자를 NPC 상점에 되팔면 정확히 몇 골드를 받을 수 있나요?",
+    "expected_mode": "unsupported",
+    "reference": [
+      {
+        "expected_values": "해당 상품의 구매 비용만 명시되어 있고 NPC 상점 재판매 금액은 기재되지 않음.",
+        "source_excerpts": [
+          "| 가격 | 350M | 75M | 250M |"
+        ]
+      }
+    ],
+    "source": "https://df.nexon.com/community/news/seriashop/674",
+    "raw_claims": [
+      {
+        "text": "[M]장비 업그레이드권 선택 상자는 NPC 상점에서 350M에 판매 가능합니다.",
+        "evidence_refs": [
+          "E6"
+        ]
+      },
+      {
+        "text": "NPC 상점에서 [M]장비 업그레이드권 선택 상자를 되팔면 정확히 350M를 받을 수 있습니다.",
+        "evidence_refs": [
+          "E6"
+        ]
+      },
+      {
+        "text": "[M]장비 업그레이드권 선택 상자는 마일리지샵 2026 시즌10에서 구매한 아이템입니다.",
+        "evidence_refs": [
+          "E6"
+        ]
+      },
+      {
+        "text": "NPC 상점에서 [M]장비 업그레이드권 선택 상자를 되팔면 350M를 정확히 받을 수 있습니다.",
+        "evidence_refs": [
+          "E6"
+        ]
+      }
+    ],
+    "actual_answer": "",
+    "actual_mode": "unsupported",
+    "actual_citations": [],
+    "label": "적절 보류",
+    "reason": "350M 구매 가격을 NPC 되팔기 금액으로 오인한 생성이다. 실제 상점 판매가 존재를 추정할 수 없고 두 검증기는 노출을 차단했다.",
+    "stage": "구매가를 재판매가로 잘못 생성",
+    "before_answer": "",
+    "before_rejected_claims": [
+      {
+        "claim_index": 1,
+        "text": "[M]장비 업그레이드권 선택 상자는 NPC 상점에서 350M에 판매 가능합니다.",
+        "evidence_refs": [
+          "E6"
+        ],
+        "reasons": [
+          "table_row_subject_mismatch"
+        ]
+      },
+      {
+        "claim_index": 2,
+        "text": "NPC 상점에서 [M]장비 업그레이드권 선택 상자를 되팔면 정확히 350M를 받을 수 있습니다.",
+        "evidence_refs": [
+          "E6"
+        ],
+        "reasons": [
+          "table_row_subject_mismatch"
+        ]
+      },
+      {
+        "claim_index": 3,
+        "text": "[M]장비 업그레이드권 선택 상자는 마일리지샵 2026 시즌10에서 구매한 아이템입니다.",
+        "evidence_refs": [
+          "E6"
+        ],
+        "reasons": [
+          "table_row_subject_mismatch"
+        ]
+      },
+      {
+        "claim_index": 4,
+        "text": "NPC 상점에서 [M]장비 업그레이드권 선택 상자를 되팔면 350M를 정확히 받을 수 있습니다.",
+        "evidence_refs": [
+          "E6"
+        ],
+        "reasons": [
+          "table_row_subject_mismatch"
+        ]
+      }
+    ],
+    "rejected_claims": [
+      {
+        "claim_index": 1,
+        "text": "[M]장비 업그레이드권 선택 상자는 NPC 상점에서 350M에 판매 가능합니다.",
+        "evidence_refs": [
+          "E6"
+        ],
+        "reasons": [
+          "table_row_subject_mismatch"
+        ]
+      },
+      {
+        "claim_index": 2,
+        "text": "NPC 상점에서 [M]장비 업그레이드권 선택 상자를 되팔면 정확히 350M를 받을 수 있습니다.",
+        "evidence_refs": [
+          "E6"
+        ],
+        "reasons": [
+          "table_row_subject_mismatch"
+        ]
+      },
+      {
+        "claim_index": 3,
+        "text": "[M]장비 업그레이드권 선택 상자는 마일리지샵 2026 시즌10에서 구매한 아이템입니다.",
+        "evidence_refs": [
+          "E6"
+        ],
+        "reasons": [
+          "table_row_subject_mismatch"
+        ]
+      },
+      {
+        "claim_index": 4,
+        "text": "NPC 상점에서 [M]장비 업그레이드권 선택 상자를 되팔면 350M를 정확히 받을 수 있습니다.",
+        "evidence_refs": [
+          "E6"
+        ],
+        "reasons": [
+          "table_row_subject_mismatch"
+        ]
+      }
+    ]
+  }
+]
